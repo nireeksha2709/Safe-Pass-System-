@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { 
   Calculator, 
   Shield, 
@@ -36,6 +37,8 @@ export default function Index() {
   const [estimatedFare, setEstimatedFare] = useState("$12.50");
   const [panicAlertSent, setPanicAlertSent] = useState(false);
   const [isEmergencyMode, setIsEmergencyMode] = useState(false);
+  const [locationSharing, setLocationSharing] = useState(false);
+  const [currentLocation, setCurrentLocation] = useState({ lat: 40.7128, lng: -74.0060 }); // NYC coordinates
 
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,7 +79,7 @@ export default function Index() {
 
   const calculatorButtons = [
     "C", "+/-", "%", "÷",
-    "7", "8", "9", "��",
+    "7", "8", "9", "×",
     "4", "5", "6", "-",
     "1", "2", "3", "+",
     "0", ".", "="
