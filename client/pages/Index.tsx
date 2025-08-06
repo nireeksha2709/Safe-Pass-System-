@@ -60,6 +60,20 @@ export default function Index() {
     }
   };
 
+  const handlePanicAlert = () => {
+    setIsEmergencyMode(true);
+    setPanicAlertSent(true);
+
+    // Simulate sending alert to guardians
+    setTimeout(() => {
+      // Reset emergency mode after 10 seconds
+      setIsEmergencyMode(false);
+      setTimeout(() => {
+        setPanicAlertSent(false);
+      }, 3000);
+    }, 10000);
+  };
+
   const calculatorButtons = [
     "C", "+/-", "%", "÷",
     "7", "8", "9", "×",
