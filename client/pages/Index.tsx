@@ -34,6 +34,8 @@ export default function Index() {
   const [pickup, setPickup] = useState("");
   const [dropoff, setDropoff] = useState("");
   const [estimatedFare, setEstimatedFare] = useState("$12.50");
+  const [panicAlertSent, setPanicAlertSent] = useState(false);
+  const [isEmergencyMode, setIsEmergencyMode] = useState(false);
 
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -150,7 +152,10 @@ export default function Index() {
                     ) : (
                       <div className="space-y-4">
                         <div className="grid grid-cols-2 gap-3">
-                          <Button className="h-16 bg-accent hover:bg-accent/90 flex-col gap-1">
+                          <Button
+                            className="h-16 bg-red-500 hover:bg-red-600 text-white flex-col gap-1 rounded-modern shadow-soft-md hover:shadow-soft-lg transition-all"
+                            onClick={handlePanicAlert}
+                          >
                             <Bell className="w-6 h-6" />
                             <span className="text-xs">Panic Alert</span>
                           </Button>
