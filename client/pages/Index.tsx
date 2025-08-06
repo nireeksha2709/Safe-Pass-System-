@@ -323,20 +323,20 @@ export default function Index() {
                             <Car className="w-6 h-6" />
                             <span className="text-xs">SafeCab</span>
                           </Button>
-                          <Button 
+                          <Button
                             className="h-16 bg-amber-500 hover:bg-amber-600 text-white flex-col gap-1 rounded-modern"
-                            onClick={() => setShowTimer(true)}
+                            onClick={startSafetyTimer}
                           >
                             <Timer className="w-6 h-6" />
                             <span className="text-xs">Safety Timer</span>
                           </Button>
                         </div>
-                        <Button 
+                        <Button
                           className="w-full bg-red-600 hover:bg-red-700 text-white rounded-modern"
-                          onClick={() => setActiveTab("contacts")}
+                          onClick={handleEmergencyCall}
                         >
                           <Phone className="w-4 h-4 mr-2" />
-                          Emergency Contacts
+                          Emergency Call
                         </Button>
                       </div>
                     )}
