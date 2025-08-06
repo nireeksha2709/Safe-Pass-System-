@@ -51,6 +51,10 @@ export default function Index() {
   const [isDialing, setIsDialing] = useState(false);
   const [currentCall, setCurrentCall] = useState("");
   const [activeTab, setActiveTab] = useState("home");
+  const [showComingSoon, setShowComingSoon] = useState(false);
+  const [comingSoonMessage, setComingSoonMessage] = useState("");
+  const [showSafetyTimer, setShowSafetyTimer] = useState(false);
+  const [isEmergencyCall, setIsEmergencyCall] = useState(false);
 
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -102,11 +106,35 @@ export default function Index() {
   const handleQuickDial = (contactType: string, number: string) => {
     setCurrentCall(contactType);
     setIsDialing(true);
-    
+
     setTimeout(() => {
       setIsDialing(false);
       setCurrentCall("");
     }, 3000);
+  };
+
+  const showComingSoonPopup = (feature: string) => {
+    setComingSoonMessage(`${feature} - Coming Soon!`);
+    setShowComingSoon(true);
+    setTimeout(() => setShowComingSoon(false), 3000);
+  };
+
+  const handleEmergencyCall = () => {
+    setIsEmergencyCall(true);
+    setCurrentCall("Emergency Services");
+    setIsDialing(true);
+
+    setTimeout(() => {
+      setIsDialing(false);
+      setIsEmergencyCall(false);
+      setCurrentCall("");
+    }, 4000);
+  };
+
+  const startSafetyTimer = () => {
+    setShowSafetyTimer(true);
+    setTimeRemaining(timerMinutes * 60);
+    setTimerActive(true);
   };
 
   const calculatorButtons = [
@@ -324,7 +352,7 @@ export default function Index() {
                       Help is on the way. Stay calm and stay safe.
                     </p>
                     <div className="text-sm text-green-600">
-                      🚨 Emergency services notified • GPS location shared • Guardians alerted
+                      ���� Emergency services notified • GPS location shared • Guardians alerted
                     </div>
                   </CardContent>
                 </Card>
