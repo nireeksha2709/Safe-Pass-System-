@@ -1,62 +1,446 @@
-import { DemoResponse } from "@shared/api";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { 
+  Calculator, 
+  Shield, 
+  MapPin, 
+  Timer, 
+  Car, 
+  Camera, 
+  Phone, 
+  Cloud, 
+  Bell, 
+  Eye, 
+  Users, 
+  Star,
+  ArrowRight,
+  ChevronRight,
+  Lock,
+  Heart,
+  CheckCircle
+} from "lucide-react";
 
 export default function Index() {
-  const [exampleFromServer, setExampleFromServer] = useState("");
-  // Fetch users on component mount
-  useEffect(() => {
-    fetchDemo();
-  }, []);
+  const [email, setEmail] = useState("");
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [showCalculator, setShowCalculator] = useState(true);
+  const [calculatorDisplay, setCalculatorDisplay] = useState("0");
 
-  // Example of how to fetch data from the server (if needed)
-  const fetchDemo = async () => {
-    try {
-      const response = await fetch("/api/demo");
-      const data = (await response.json()) as DemoResponse;
-      setExampleFromServer(data.message);
-    } catch (error) {
-      console.error("Error fetching hello:", error);
+  const handleEmailSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email) {
+      setIsSubmitted(true);
+      setEmail("");
     }
   };
 
+  const handleCalculatorClick = (value: string) => {
+    if (value === "C") {
+      setCalculatorDisplay("0");
+    } else if (value === "=") {
+      try {
+        const result = eval(calculatorDisplay);
+        setCalculatorDisplay(result.toString());
+      } catch {
+        setCalculatorDisplay("Error");
+      }
+    } else {
+      setCalculatorDisplay(prev => prev === "0" ? value : prev + value);
+    }
+  };
+
+  const calculatorButtons = [
+    "C", "+/-", "%", "÷",
+    "7", "8", "9", "×",
+    "4", "5", "6", "-",
+    "1", "2", "3", "+",
+    "0", ".", "="
+  ];
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200">
-      <div className="text-center">
-        {/* TODO: FUSION_GENERATION_APP_PLACEHOLDER replace everything here with the actual app! */}
-        <h1 className="text-2xl font-semibold text-slate-800 flex items-center justify-center gap-3">
-          <svg
-            className="animate-spin h-8 w-8 text-slate-400"
-            viewBox="0 0 50 50"
-          >
-            <circle
-              className="opacity-30"
-              cx="25"
-              cy="25"
-              r="20"
-              stroke="currentColor"
-              strokeWidth="5"
-              fill="none"
-            />
-            <circle
-              className="text-slate-600"
-              cx="25"
-              cy="25"
-              r="20"
-              stroke="currentColor"
-              strokeWidth="5"
-              fill="none"
-              strokeDasharray="100"
-              strokeDashoffset="75"
-            />
-          </svg>
-          Generating your app...
-        </h1>
-        <p className="mt-4 text-slate-600 max-w-md">
-          Watch the chat on the left for updates that might need your attention
-          to finish generating
-        </p>
-        <p className="mt-4 hidden max-w-md">{exampleFromServer}</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      {/* Hero Section with Disguised Calculator */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-background to-muted py-20">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-8">
+              <div className="space-y-4">
+                <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20">
+                  <Shield className="w-4 h-4 mr-2" />
+                  Stay Safe & Secure
+                </Badge>
+                <h1 className="text-4xl lg:text-6xl font-bold text-foreground leading-tight">
+                  LockDown
+                  <span className="block text-primary">Stay Safe</span>
+                </h1>
+                <p className="text-xl text-muted-foreground max-w-xl leading-relaxed">
+                  The disguised personal safety app that looks like a calculator but provides 
+                  emergency protection wherever you are. Perfect for travel, walking alone, 
+                  workplace, or home safety.
+                </p>
+              </div>
+              
+              <div className="flex flex-wrap gap-4">
+                <Button size="lg" className="bg-primary hover:bg-primary/90">
+                  Try Demo
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+                <Button variant="outline" size="lg">
+                  Get Early Access
+                </Button>
+              </div>
+
+              <div className="flex items-center gap-6 text-sm text-muted-foreground">
+                <div className="flex items-center gap-2">
+                  <Users className="w-4 h-4" />
+                  <span>10,000+ users protected</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Star className="w-4 h-4 fill-warning text-warning" />
+                  <span>4.9/5 rating</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Disguised Calculator Interface */}
+            <div className="flex justify-center">
+              <Card className="w-80 bg-card/80 backdrop-blur border-2">
+                <CardContent className="p-6">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-medium text-foreground">Calculator</h3>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setShowCalculator(!showCalculator)}
+                        className="text-xs text-muted-foreground hover:text-primary"
+                      >
+                        <Eye className="w-4 h-4 mr-1" />
+                        {showCalculator ? 'Show Safety' : 'Show Calculator'}
+                      </Button>
+                    </div>
+                    
+                    {showCalculator ? (
+                      <div className="space-y-4">
+                        <div className="bg-muted/50 p-4 rounded-lg text-right text-2xl font-mono border">
+                          {calculatorDisplay}
+                        </div>
+                        <div className="grid grid-cols-4 gap-2">
+                          {calculatorButtons.map((btn, idx) => (
+                            <Button
+                              key={idx}
+                              variant={["C", "+/-", "%", "÷", "×", "-", "+", "="].includes(btn) ? "secondary" : "outline"}
+                              className={`h-12 ${btn === "0" ? "col-span-2" : ""}`}
+                              onClick={() => handleCalculatorClick(btn)}
+                            >
+                              {btn}
+                            </Button>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-2 gap-3">
+                          <Button className="h-16 bg-accent hover:bg-accent/90 flex-col gap-1">
+                            <Bell className="w-6 h-6" />
+                            <span className="text-xs">Panic Alert</span>
+                          </Button>
+                          <Button className="h-16 bg-primary hover:bg-primary/90 flex-col gap-1">
+                            <MapPin className="w-6 h-6" />
+                            <span className="text-xs">GPS Track</span>
+                          </Button>
+                          <Button className="h-16 bg-success hover:bg-success/90 flex-col gap-1">
+                            <Car className="w-6 h-6" />
+                            <span className="text-xs">SafeCab</span>
+                          </Button>
+                          <Button className="h-16 bg-warning hover:bg-warning/90 flex-col gap-1">
+                            <Timer className="w-6 h-6" />
+                            <span className="text-xs">Safety Timer</span>
+                          </Button>
+                        </div>
+                        <Button className="w-full bg-destructive hover:bg-destructive/90">
+                          <Phone className="w-4 h-4 mr-2" />
+                          Emergency Call
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-20 bg-muted/20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Essential Safety Features</h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Comprehensive protection disguised as everyday apps. Stay safe without drawing attention.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                icon: Eye,
+                title: "Stealth Mode",
+                description: "Appears as a calculator or gallery app. Nobody knows it's a safety tool.",
+                color: "text-primary"
+              },
+              {
+                icon: MapPin,
+                title: "GPS Tracking",
+                description: "Real-time location sharing with trusted contacts and emergency services.",
+                color: "text-accent"
+              },
+              {
+                icon: Timer,
+                title: "Panic Timer",
+                description: "Set safety timers that alert guardians if you don't check in.",
+                color: "text-warning"
+              },
+              {
+                icon: Car,
+                title: "SafeCab Booking",
+                description: "Quick access to verified safe transportation with automatic tracking.",
+                color: "text-success"
+              },
+              {
+                icon: Camera,
+                title: "Camera & Mic Access",
+                description: "Instant photo/video evidence recording with cloud backup.",
+                color: "text-destructive"
+              },
+              {
+                icon: Bell,
+                title: "Auto-Alerts",
+                description: "Intelligent alerts to guardians and authorities based on your situation.",
+                color: "text-primary"
+              },
+              {
+                icon: Cloud,
+                title: "Cloud Backup",
+                description: "All safety data automatically backed up and accessible from anywhere.",
+                color: "text-accent"
+              },
+              {
+                icon: Users,
+                title: "Guardian Network",
+                description: "Connect trusted contacts who can monitor your safety status.",
+                color: "text-success"
+              },
+              {
+                icon: Lock,
+                title: "Secure & Private",
+                description: "End-to-end encryption ensures your safety data stays protected.",
+                color: "text-warning"
+              }
+            ].map((feature, idx) => (
+              <Card key={idx} className="group hover:shadow-lg transition-all duration-300 border-2 hover:border-primary/20">
+                <CardContent className="p-6">
+                  <div className="space-y-4">
+                    <div className={`w-12 h-12 rounded-lg bg-muted/50 flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                      <feature.icon className={`w-6 h-6 ${feature.color}`} />
+                    </div>
+                    <h3 className="text-xl font-semibold">{feature.title}</h3>
+                    <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works Section */}
+      <section className="py-20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">How LockDown Works</h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Simple, discreet, and effective safety protection in 3 easy steps.
+            </p>
+          </div>
+
+          <div className="max-w-4xl mx-auto">
+            <div className="grid md:grid-cols-3 gap-8">
+              {[
+                {
+                  step: "01",
+                  title: "Download & Disguise",
+                  description: "Install LockDown and choose your disguise - calculator, gallery, or notes app. Set up your guardian contacts.",
+                  icon: Shield
+                },
+                {
+                  step: "02", 
+                  title: "Activate Protection",
+                  description: "Enable safety features like GPS tracking, panic timer, and auto-alerts. Everything works silently in the background.",
+                  icon: CheckCircle
+                },
+                {
+                  step: "03",
+                  title: "Stay Protected",
+                  description: "Use the app normally. In emergencies, quick access to panic alerts, SafeCab, and instant guardian notifications.",
+                  icon: Heart
+                }
+              ].map((step, idx) => (
+                <div key={idx} className="relative group">
+                  <div className="text-center space-y-6">
+                    <div className="relative">
+                      <div className="w-20 h-20 mx-auto bg-primary/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <step.icon className="w-10 h-10 text-primary" />
+                      </div>
+                      <div className="absolute -top-2 -right-2 w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-bold">
+                        {step.step}
+                      </div>
+                    </div>
+                    <h3 className="text-xl font-semibold">{step.title}</h3>
+                    <p className="text-muted-foreground leading-relaxed">{step.description}</p>
+                  </div>
+                  
+                  {idx < 2 && (
+                    <div className="hidden md:block absolute top-10 -right-4 w-8 h-8">
+                      <ChevronRight className="w-8 h-8 text-muted-foreground/30" />
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-20 bg-muted/20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Trusted by Thousands</h2>
+            <p className="text-xl text-muted-foreground">
+              Real stories from people who stayed safe with LockDown.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {[
+              {
+                name: "Sarah Chen",
+                role: "College Student",
+                content: "LockDown saved me during a late-night walk home. The panic timer automatically alerted my friends when I didn't check in. They found me quickly and I felt so much safer knowing help was on the way.",
+                rating: 5,
+                avatar: "SC"
+              },
+              {
+                name: "Miguel Rodriguez", 
+                role: "Solo Traveler",
+                content: "As someone who travels alone frequently, LockDown gives me peace of mind. The disguised interface is genius - nobody knows I have safety features running. The GPS tracking kept my family updated throughout my trip.",
+                rating: 5,
+                avatar: "MR"
+              },
+              {
+                name: "Emma Thompson",
+                role: "Night Shift Worker", 
+                content: "Working late shifts in the city was scary until I found LockDown. The SafeCab feature connects me with verified drivers, and my manager gets automatic safety updates. I feel protected every night.",
+                rating: 5,
+                avatar: "ET"
+              }
+            ].map((testimonial, idx) => (
+              <Card key={idx} className="group hover:shadow-lg transition-all">
+                <CardContent className="p-6">
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-1">
+                      {[...Array(testimonial.rating)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-warning text-warning" />
+                      ))}
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed italic">
+                      "{testimonial.content}"
+                    </p>
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary font-semibold">
+                        {testimonial.avatar}
+                      </div>
+                      <div>
+                        <div className="font-semibold">{testimonial.name}</div>
+                        <div className="text-sm text-muted-foreground">{testimonial.role}</div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10">
+        <div className="container mx-auto px-4 text-center">
+          <div className="max-w-3xl mx-auto space-y-8">
+            <h2 className="text-3xl lg:text-4xl font-bold">
+              Ready to Stay Safe with LockDown?
+            </h2>
+            <p className="text-xl text-muted-foreground">
+              Join thousands of users who trust LockDown for their personal safety. 
+              Get early access and be among the first to experience true disguised protection.
+            </p>
+            
+            <div className="max-w-md mx-auto">
+              {isSubmitted ? (
+                <div className="bg-success/10 text-success border border-success/20 rounded-lg p-4 flex items-center gap-2">
+                  <CheckCircle className="w-5 h-5" />
+                  <span>Thanks! We'll notify you when LockDown is ready.</span>
+                </div>
+              ) : (
+                <form onSubmit={handleEmailSubmit} className="flex gap-2">
+                  <Input
+                    type="email"
+                    placeholder="Enter your email for early access"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    className="flex-1"
+                  />
+                  <Button type="submit" className="bg-primary hover:bg-primary/90">
+                    Get Early Access
+                  </Button>
+                </form>
+              )}
+            </div>
+
+            <div className="flex justify-center gap-8 pt-8">
+              <Button size="lg" className="bg-accent hover:bg-accent/90">
+                Try Demo
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+              <Button variant="outline" size="lg">
+                Learn More
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 bg-foreground/5 border-t">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="flex items-center gap-2">
+              <Shield className="w-6 h-6 text-primary" />
+              <span className="text-xl font-bold">LockDown</span>
+              <span className="text-muted-foreground">Stay Safe</span>
+            </div>
+            <div className="text-sm text-muted-foreground">
+              © 2024 LockDown. Keeping you safe, anywhere, anytime.
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
