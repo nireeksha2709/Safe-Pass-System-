@@ -390,6 +390,126 @@ export default function Index() {
         </div>
       </section>
 
+      {/* Quick Dial Emergency Contacts */}
+      <section className="py-12 bg-white border-b">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-8">
+              <h2 className="text-2xl font-bold text-slate-800 mb-2">Quick Emergency Dial</h2>
+              <p className="text-slate-600">
+                One-tap access to your most important emergency contacts
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              {[
+                {
+                  label: "Guardian",
+                  number: "+1 (555) 123-4567",
+                  description: "Primary emergency contact",
+                  icon: Users,
+                  color: "bg-blue-600 hover:bg-blue-700",
+                  bgColor: "bg-blue-50",
+                  textColor: "text-blue-600"
+                },
+                {
+                  label: "Police",
+                  number: "911",
+                  description: "Emergency services",
+                  icon: Shield,
+                  color: "bg-red-600 hover:bg-red-700",
+                  bgColor: "bg-red-50",
+                  textColor: "text-red-600"
+                },
+                {
+                  label: "Help Center",
+                  number: "+1 (555) 987-6543",
+                  description: "24/7 support hotline",
+                  icon: Heart,
+                  color: "bg-green-600 hover:bg-green-700",
+                  bgColor: "bg-green-50",
+                  textColor: "text-green-600"
+                }
+              ].map((contact, idx) => (
+                <Card key={idx} className={`border border-gray-200 rounded-modern-lg shadow-soft-md hover:shadow-soft-lg transition-all duration-300 overflow-hidden ${contact.bgColor}/50`}>
+                  <CardContent className="p-6">
+                    <div className="text-center space-y-4">
+                      <div className={`w-16 h-16 mx-auto ${contact.bgColor} rounded-modern-lg flex items-center justify-center shadow-soft`}>
+                        <contact.icon className={`w-8 h-8 ${contact.textColor}`} />
+                      </div>
+
+                      <div className="space-y-2">
+                        <h3 className="text-xl font-bold text-slate-800">{contact.label}</h3>
+                        <p className="text-sm text-slate-600">{contact.description}</p>
+                        <div className="text-lg font-mono text-slate-700">{contact.number}</div>
+                      </div>
+
+                      <Button
+                        className={`w-full h-12 ${contact.color} text-white rounded-modern shadow-soft-md hover:shadow-soft-lg transition-all duration-200 hover:scale-105 active:scale-95`}
+                        onClick={() => handleQuickDial(contact.label, contact.number)}
+                        disabled={isDialing}
+                      >
+                        {isDialing && currentCall === contact.label ? (
+                          <div className="flex items-center gap-2">
+                            <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                            <span>Calling...</span>
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-2">
+                            <Phone className="w-5 h-5" />
+                            <span>Call {contact.label}</span>
+                          </div>
+                        )}
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {/* Call Status */}
+            {isDialing && (
+              <div className="mt-8 max-w-md mx-auto">
+                <Card className="border border-blue-200 bg-blue-50 rounded-modern-lg shadow-soft">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                        <Phone className="w-5 h-5 text-white animate-pulse" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-semibold text-blue-800">Calling {currentCall}...</div>
+                        <div className="text-sm text-blue-600">Connecting to emergency contact</div>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="border-blue-300 text-blue-600 hover:bg-blue-100"
+                          onClick={() => {
+                            setIsDialing(false);
+                            setCurrentCall("");
+                          }}
+                        >
+                          End Call
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+            {/* Quick Access Info */}
+            <div className="mt-8 text-center">
+              <div className="inline-flex items-center gap-2 bg-slate-100 rounded-modern px-4 py-2 text-sm text-slate-600">
+                <Lock className="w-4 h-4" />
+                <span>All calls are logged and shared with your guardian network</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Live Location Sharing Section */}
       <section className="py-16 bg-gradient-to-b from-blue-50 to-white">
         <div className="container mx-auto px-4">
