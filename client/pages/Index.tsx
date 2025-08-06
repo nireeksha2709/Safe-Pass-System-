@@ -76,7 +76,7 @@ export default function Index() {
 
   const calculatorButtons = [
     "C", "+/-", "%", "÷",
-    "7", "8", "9", "×",
+    "7", "8", "9", "��",
     "4", "5", "6", "-",
     "1", "2", "3", "+",
     "0", ".", "="
@@ -199,6 +199,70 @@ export default function Index() {
                 </CardContent>
               </Card>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Emergency Panic Alert Section */}
+      <section className={`py-12 transition-all duration-500 ${isEmergencyMode ? 'bg-red-600' : 'bg-white'} border-b`}>
+        <div className="container mx-auto px-4">
+          <div className="max-w-2xl mx-auto text-center space-y-6">
+            {panicAlertSent ? (
+              <div className="space-y-4 animate-pulse">
+                <div className="w-16 h-16 mx-auto bg-green-100 rounded-full flex items-center justify-center">
+                  <CheckCircle className="w-10 h-10 text-green-600" />
+                </div>
+                <h2 className={`text-2xl font-bold ${isEmergencyMode ? 'text-white' : 'text-green-600'}`}>
+                  Alert sent to guardians!
+                </h2>
+                <p className={`${isEmergencyMode ? 'text-red-100' : 'text-slate-600'}`}>
+                  Emergency notification sent to your trusted contacts and local authorities.
+                  Help is on the way. Stay calm and stay safe.
+                </p>
+                <div className={`text-sm ${isEmergencyMode ? 'text-red-200' : 'text-slate-500'}`}>
+                  🚨 Emergency services have been notified • GPS location shared • Guardians alerted
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-6">
+                <div className="space-y-2">
+                  <h2 className="text-2xl font-bold text-slate-800">Emergency Assistance</h2>
+                  <p className="text-slate-600">
+                    In case of emergency, use the large panic button below to instantly alert your guardians and emergency services.
+                  </p>
+                </div>
+
+                <Button
+                  onClick={handlePanicAlert}
+                  className="w-full max-w-sm mx-auto h-20 bg-red-600 hover:bg-red-700 text-white text-xl font-bold rounded-modern-lg shadow-soft-xl hover:shadow-soft-xl hover:scale-105 transition-all duration-200 border-4 border-red-500"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                      <Bell className="w-8 h-8 animate-pulse" />
+                    </div>
+                    <div className="text-left">
+                      <div className="text-xl">PANIC ALERT</div>
+                      <div className="text-sm font-normal opacity-90">Tap for immediate help</div>
+                    </div>
+                  </div>
+                </Button>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-500 max-w-xl mx-auto">
+                  <div className="flex items-center gap-2">
+                    <Users className="w-4 h-4" />
+                    <span>Alerts guardians</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4" />
+                    <span>Shares location</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Phone className="w-4 h-4" />
+                    <span>Calls emergency</span>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
