@@ -77,6 +77,19 @@ export default function Index() {
     }, 10000);
   };
 
+  const handleLocationToggle = (checked: boolean) => {
+    setLocationSharing(checked);
+    if (checked) {
+      // Simulate getting current location
+      setTimeout(() => {
+        setCurrentLocation({
+          lat: 40.7128 + (Math.random() - 0.5) * 0.01,
+          lng: -74.0060 + (Math.random() - 0.5) * 0.01
+        });
+      }, 1000);
+    }
+  };
+
   const calculatorButtons = [
     "C", "+/-", "%", "÷",
     "7", "8", "9", "×",
