@@ -96,6 +96,91 @@ export default function Index() {
     }
   };
 
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const emergencyTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const startTimer = () => {
+    setTimeRemaining(timerMinutes * 60);
+    setTimerActive(true);
+    setShowTimer(false);
+  };
+
+  const stopTimer = () => {
+    setTimerActive(false);
+    setTimeRemaining(0);
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+    }
+  };
+
+  const handleEmergencyCancel = () => {
+    setShowEmergencyAlert(false);
+    setEmergencyCountdown(10);
+    if (emergencyTimerRef.current) {
+      clearInterval(emergencyTimerRef.current);
+    }
+  };
+
+  const formatTime = (seconds: number) => {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+  };
+
+  // Main timer countdown
+  useEffect(() => {
+    if (timerActive && timeRemaining > 0) {
+      timerRef.current = setInterval(() => {
+        setTimeRemaining(prev => {
+          if (prev <= 1) {
+            setTimerActive(false);
+            setShowEmergencyAlert(true);
+            setEmergencyCountdown(10);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+    } else {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+      }
+    }
+
+    return () => {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+      }
+    };
+  }, [timerActive, timeRemaining]);
+
+  // Emergency alert countdown
+  useEffect(() => {
+    if (showEmergencyAlert && emergencyCountdown > 0) {
+      emergencyTimerRef.current = setInterval(() => {
+        setEmergencyCountdown(prev => {
+          if (prev <= 1) {
+            // Trigger emergency alert
+            handlePanicAlert();
+            setShowEmergencyAlert(false);
+            return 10;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+    } else {
+      if (emergencyTimerRef.current) {
+        clearInterval(emergencyTimerRef.current);
+      }
+    }
+
+    return () => {
+      if (emergencyTimerRef.current) {
+        clearInterval(emergencyTimerRef.current);
+      }
+    };
+  }, [showEmergencyAlert, emergencyCountdown]);
+
   const calculatorButtons = [
     "C", "+/-", "%", "÷",
     "7", "8", "9", "×",
