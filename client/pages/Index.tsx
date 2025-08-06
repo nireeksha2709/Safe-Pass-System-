@@ -694,6 +694,137 @@ export default function Index() {
         </Tabs>
       </div>
 
+      {/* Coming Soon Popup */}
+      {showComingSoon && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <Card className="bg-white rounded-modern-lg shadow-soft-xl max-w-sm w-full mx-auto animate-in zoom-in-95 duration-200">
+            <CardContent className="p-6 text-center space-y-4">
+              <div className="w-16 h-16 mx-auto bg-blue-100 rounded-full flex items-center justify-center">
+                <Clock className="w-8 h-8 text-blue-600" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-800">Coming Soon!</h3>
+              <p className="text-slate-600">{comingSoonMessage}</p>
+              <p className="text-sm text-slate-500">
+                We're working hard to bring you this feature. Stay tuned for updates!
+              </p>
+              <Button
+                onClick={() => setShowComingSoon(false)}
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-modern"
+              >
+                Got it!
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Safety Timer Dialog */}
+      <Dialog open={showSafetyTimer} onOpenChange={setShowSafetyTimer}>
+        <DialogContent className="sm:max-w-md rounded-modern-lg shadow-soft-xl border border-blue-200/50">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-slate-800">
+              <Timer className="w-5 h-5 text-amber-600" />
+              Safety Timer Setup
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="timer-minutes">Timer Duration (minutes)</Label>
+                <Input
+                  id="timer-minutes"
+                  type="number"
+                  value={timerMinutes}
+                  onChange={(e) => setTimerMinutes(Number(e.target.value))}
+                  className="rounded-modern border-blue-200 focus:border-blue-400"
+                  min="1"
+                  max="240"
+                />
+              </div>
+
+              <div className="bg-amber-50 border border-amber-200 rounded-modern p-4">
+                <div className="text-sm text-amber-800">
+                  <strong>How it works:</strong> If you don't check in when the timer expires,
+                  an emergency alert will be sent to your guardians automatically.
+                </div>
+              </div>
+            </div>
+
+            <div className="flex gap-3">
+              <Button
+                onClick={() => {
+                  startSafetyTimer();
+                  setShowSafetyTimer(false);
+                }}
+                className="flex-1 bg-amber-600 hover:bg-amber-700 text-white rounded-modern"
+              >
+                <Timer className="w-4 h-4 mr-2" />
+                Start Timer
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => setShowSafetyTimer(false)}
+                className="rounded-modern border-amber-200 text-amber-600 hover:bg-amber-50"
+              >
+                Cancel
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Emergency Call Status */}
+      {isEmergencyCall && (
+        <div className="fixed bottom-4 right-4 z-50">
+          <Card className="bg-red-50 border border-red-200 rounded-modern-lg shadow-soft-lg">
+            <CardContent className="p-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center">
+                  <Phone className="w-5 h-5 text-white animate-pulse" />
+                </div>
+                <div>
+                  <div className="font-semibold text-red-800">Emergency Call Active</div>
+                  <div className="text-sm text-red-600">Connecting to 911...</div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Active Timer Display */}
+      {timerActive && (
+        <div className="fixed top-20 left-4 right-4 z-40">
+          <Card className="bg-amber-50 border border-amber-200 rounded-modern-lg shadow-soft-lg">
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center">
+                    <Timer className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <div className="font-semibold text-amber-800">Safety Timer Active</div>
+                    <div className="text-sm text-amber-600">Emergency alert in {formatTime(timeRemaining)}</div>
+                  </div>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setTimerActive(false);
+                    setTimeRemaining(0);
+                  }}
+                  className="border-amber-300 text-amber-700 hover:bg-amber-100"
+                >
+                  Stop
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
       {/* Footer */}
       <footer className="py-8 bg-slate-50 border-t border-blue-200/50 mt-16">
         <div className="container mx-auto px-4">
