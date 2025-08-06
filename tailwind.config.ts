@@ -70,6 +70,15 @@ export default {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        modern: "1rem",
+        "modern-lg": "1.5rem",
+        "modern-xl": "2rem",
+      },
+      boxShadow: {
+        "soft": "var(--shadow)",
+        "soft-md": "var(--shadow-md)",
+        "soft-lg": "var(--shadow-lg)",
+        "soft-xl": "var(--shadow-xl)",
       },
       keyframes: {
         "accordion-down": {
