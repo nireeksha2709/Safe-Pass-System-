@@ -444,7 +444,7 @@ export default function Index() {
               <span className="text-xl font-bold">LockDown</span>
               <span className="text-muted-foreground">Stay Safe</span>
             </div>
-            <div className="text-sm text-muted-foreground">
+            <div className="text-sm text-slate-600">
               © 2024 LockDown. Keeping you safe, anywhere, anytime.
             </div>
           </div>
