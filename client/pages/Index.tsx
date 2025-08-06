@@ -450,6 +450,99 @@ export default function Index() {
           </div>
         </div>
       </footer>
+
+      {/* SafeCab Booking Dialog */}
+      <Dialog open={showSafeCab} onOpenChange={setShowSafeCab}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Car className="w-5 h-5 text-success" />
+              Book SafeCab
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="pickup">Pickup Location</Label>
+                <div className="relative">
+                  <MapPin className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                  <Input
+                    id="pickup"
+                    placeholder="Enter pickup location"
+                    value={pickup}
+                    onChange={(e) => setPickup(e.target.value)}
+                    className="pl-10"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="dropoff">Drop-off Location</Label>
+                <div className="relative">
+                  <MapPin className="absolute left-3 top-3 w-4 h-4 text-destructive" />
+                  <Input
+                    id="dropoff"
+                    placeholder="Enter destination"
+                    value={dropoff}
+                    onChange={(e) => setDropoff(e.target.value)}
+                    className="pl-10"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-muted/50 p-4 rounded-lg space-y-3">
+              <div className="flex justify-between items-center">
+                <span className="text-sm text-muted-foreground">Estimated Fare</span>
+                <span className="text-lg font-bold text-success">{estimatedFare}</span>
+              </div>
+              <div className="flex justify-between items-center text-sm">
+                <span className="text-muted-foreground">Estimated Time</span>
+                <span>8-12 minutes</span>
+              </div>
+              <div className="flex justify-between items-center text-sm">
+                <span className="text-muted-foreground">Safety Features</span>
+                <div className="flex gap-1">
+                  <Badge variant="outline" className="text-xs bg-success/10 text-success border-success/20">
+                    <Shield className="w-3 h-3 mr-1" />
+                    Tracked
+                  </Badge>
+                  <Badge variant="outline" className="text-xs bg-primary/10 text-primary border-primary/20">
+                    <Bell className="w-3 h-3 mr-1" />
+                    Alerts
+                  </Badge>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <Button
+                className="w-full bg-success hover:bg-success/90 text-success-foreground h-12"
+                disabled={!pickup || !dropoff}
+              >
+                <Car className="w-4 h-4 mr-2" />
+                Book SafeCab
+              </Button>
+
+              <div className="grid grid-cols-2 gap-2">
+                <Button variant="outline" size="sm">
+                  <Phone className="w-4 h-4 mr-1" />
+                  Call Driver
+                </Button>
+                <Button variant="outline" size="sm">
+                  <Users className="w-4 h-4 mr-1" />
+                  Share Trip
+                </Button>
+              </div>
+            </div>
+
+            <div className="text-xs text-muted-foreground text-center">
+              🛡️ All SafeCab rides include automatic GPS tracking and guardian alerts
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
