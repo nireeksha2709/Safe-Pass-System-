@@ -45,6 +45,8 @@ export default function Index() {
   const [timeRemaining, setTimeRemaining] = useState(0);
   const [showEmergencyAlert, setShowEmergencyAlert] = useState(false);
   const [emergencyCountdown, setEmergencyCountdown] = useState(10);
+  const [isDialing, setIsDialing] = useState(false);
+  const [currentCall, setCurrentCall] = useState("");
 
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -125,6 +127,17 @@ export default function Index() {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
     return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+  };
+
+  const handleQuickDial = (contactType: string, number: string) => {
+    setCurrentCall(contactType);
+    setIsDialing(true);
+
+    // Simulate dialing process
+    setTimeout(() => {
+      setIsDialing(false);
+      setCurrentCall("");
+    }, 3000);
   };
 
   // Main timer countdown
