@@ -283,6 +283,165 @@ export default function Index() {
         </div>
       </section>
 
+      {/* Live Location Sharing Section */}
+      <section className="py-16 bg-gradient-to-b from-blue-50 to-white">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-8">
+              <h2 className="text-3xl font-bold text-slate-800 mb-4">Live Location Sharing</h2>
+              <p className="text-slate-600 max-w-2xl mx-auto">
+                Keep your guardians informed of your whereabouts with real-time location sharing.
+                Toggle on to share your location securely with trusted contacts.
+              </p>
+            </div>
+
+            <div className="grid lg:grid-cols-2 gap-8 items-start">
+              {/* Controls */}
+              <Card className="border border-blue-200/50 rounded-modern-lg shadow-soft-lg bg-white/90 backdrop-blur">
+                <CardContent className="p-6 space-y-6">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-1">
+                      <Label className="text-lg font-semibold text-slate-800 flex items-center gap-2">
+                        <MapPin className="w-5 h-5 text-blue-600" />
+                        Share Location with Guardian
+                      </Label>
+                      <p className="text-sm text-slate-600">
+                        Allow guardians to see your real-time location
+                      </p>
+                    </div>
+                    <Switch
+                      checked={locationSharing}
+                      onCheckedChange={handleLocationToggle}
+                      className="data-[state=checked]:bg-blue-600"
+                    />
+                  </div>
+
+                  {locationSharing && (
+                    <div className="space-y-4 animate-in slide-in-from-top-4 duration-300">
+                      <div className="bg-green-50 border border-green-200 rounded-modern p-4">
+                        <div className="flex items-center gap-2 text-green-700">
+                          <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                          <span className="text-sm font-medium">Location sharing active</span>
+                        </div>
+                        <p className="text-xs text-green-600 mt-1">
+                          Your guardians can now see your real-time location
+                        </p>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h3 className="font-semibold text-slate-800 flex items-center gap-2">
+                          <Users className="w-4 h-4 text-blue-600" />
+                          Connected Guardians
+                        </h3>
+                        <div className="space-y-2">
+                          {[
+                            { name: "Mom", status: "online", lastSeen: "now" },
+                            { name: "Emergency Contact", status: "online", lastSeen: "2m ago" },
+                            { name: "Close Friend", status: "offline", lastSeen: "1h ago" }
+                          ].map((guardian, idx) => (
+                            <div key={idx} className="flex items-center justify-between p-2 bg-slate-50 rounded-modern text-sm">
+                              <div className="flex items-center gap-2">
+                                <div className={`w-2 h-2 rounded-full ${guardian.status === 'online' ? 'bg-green-500' : 'bg-gray-400'}`}></div>
+                                <span className="font-medium">{guardian.name}</span>
+                              </div>
+                              <span className="text-slate-500 text-xs">{guardian.lastSeen}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {!locationSharing && (
+                    <div className="text-center py-4">
+                      <div className="w-12 h-12 mx-auto bg-slate-100 rounded-full flex items-center justify-center mb-2">
+                        <MapPin className="w-6 h-6 text-slate-400" />
+                      </div>
+                      <p className="text-sm text-slate-500">Location sharing is disabled</p>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* Map Placeholder */}
+              <Card className="border border-blue-200/50 rounded-modern-lg shadow-soft-lg bg-white overflow-hidden">
+                <CardContent className="p-0">
+                  <div className="relative h-96 bg-gradient-to-br from-blue-100 to-blue-200">
+                    {locationSharing ? (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="space-y-4 text-center">
+                          {/* GPS Icon with animation */}
+                          <div className="relative mx-auto w-16 h-16">
+                            <div className="absolute inset-0 bg-blue-600 rounded-full animate-ping opacity-20"></div>
+                            <div className="relative w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center shadow-soft-lg">
+                              <MapPin className="w-8 h-8 text-white" />
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <h3 className="text-lg font-semibold text-blue-800">Live Location Active</h3>
+                            <p className="text-sm text-blue-600">
+                              Lat: {currentLocation.lat.toFixed(6)}<br/>
+                              Lng: {currentLocation.lng.toFixed(6)}
+                            </p>
+                            <div className="flex items-center justify-center gap-1 text-xs text-blue-500">
+                              <div className="w-1 h-1 bg-blue-500 rounded-full animate-pulse"></div>
+                              <span>Updating every 30 seconds</span>
+                            </div>
+                          </div>
+
+                          {/* Mock map features */}
+                          <div className="absolute top-4 left-4 bg-white/90 backdrop-blur rounded-modern p-2 shadow-soft text-xs">
+                            <div className="flex items-center gap-1 text-green-600">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span>GPS Signal Strong</span>
+                            </div>
+                          </div>
+
+                          <div className="absolute bottom-4 right-4 bg-white/90 backdrop-blur rounded-modern p-2 shadow-soft text-xs">
+                            <div className="text-slate-600">
+                              Accuracy: ±3m
+                            </div>
+                          </div>
+
+                          {/* Mock location markers */}
+                          <div className="absolute top-1/3 left-1/4 w-3 h-3 bg-red-500 rounded-full border-2 border-white shadow-soft"></div>
+                          <div className="absolute bottom-1/3 right-1/3 w-2 h-2 bg-yellow-500 rounded-full border border-white"></div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="text-center space-y-3">
+                          <div className="w-16 h-16 mx-auto bg-white/50 rounded-full flex items-center justify-center">
+                            <MapPin className="w-8 h-8 text-slate-400" />
+                          </div>
+                          <h3 className="text-lg font-semibold text-slate-600">Map View</h3>
+                          <p className="text-sm text-slate-500 max-w-xs">
+                            Enable location sharing to see your real-time position and share it with guardians
+                          </p>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Map grid pattern */}
+                    <div className="absolute inset-0 opacity-10">
+                      <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="1"/>
+                          </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#grid)" />
+                      </svg>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Features Section */}
       <section className="py-20 bg-muted/20">
         <div className="container mx-auto px-4">
