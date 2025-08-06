@@ -39,6 +39,12 @@ export default function Index() {
   const [isEmergencyMode, setIsEmergencyMode] = useState(false);
   const [locationSharing, setLocationSharing] = useState(false);
   const [currentLocation, setCurrentLocation] = useState({ lat: 40.7128, lng: -74.0060 }); // NYC coordinates
+  const [showTimer, setShowTimer] = useState(false);
+  const [timerMinutes, setTimerMinutes] = useState(30);
+  const [timerActive, setTimerActive] = useState(false);
+  const [timeRemaining, setTimeRemaining] = useState(0);
+  const [showEmergencyAlert, setShowEmergencyAlert] = useState(false);
+  const [emergencyCountdown, setEmergencyCountdown] = useState(10);
 
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -200,7 +206,10 @@ export default function Index() {
                             <Car className="w-6 h-6" />
                             <span className="text-xs">SafeCab</span>
                           </Button>
-                          <Button className="h-16 bg-warning hover:bg-warning/90 flex-col gap-1">
+                          <Button
+                            className="h-16 bg-amber-500 hover:bg-amber-600 text-white flex-col gap-1 rounded-modern shadow-soft-md hover:shadow-soft-lg transition-all"
+                            onClick={() => setShowTimer(true)}
+                          >
                             <Timer className="w-6 h-6" />
                             <span className="text-xs">Safety Timer</span>
                           </Button>
