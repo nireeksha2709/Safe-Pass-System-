@@ -128,3 +128,38 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow: var(--shadow);
+  }
+
+  .shadow-soft-md {
+    box-shadow: var(--shadow-md);
+  }
+
+  .shadow-soft-lg {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .shadow-soft-xl {
+    box-shadow: var(--shadow-xl);
+  }
+
+  .rounded-modern {
+    border-radius: 1rem;
+  }
+
+  .rounded-modern-lg {
+    border-radius: 1.5rem;
+  }
+
+  .glass-effect {
+    backdrop-filter: blur(16px);
+    background-color: rgba(255, 255, 255, 0.8);
+  }
+
+  .dark .glass-effect {
+    background-color: rgba(17, 24, 39, 0.8);
+  }
+}
