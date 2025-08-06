@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
 import { 
   Calculator, 
   Shield, 
@@ -28,6 +30,10 @@ export default function Index() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [showCalculator, setShowCalculator] = useState(true);
   const [calculatorDisplay, setCalculatorDisplay] = useState("0");
+  const [showSafeCab, setShowSafeCab] = useState(false);
+  const [pickup, setPickup] = useState("");
+  const [dropoff, setDropoff] = useState("");
+  const [estimatedFare, setEstimatedFare] = useState("$12.50");
 
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -152,7 +158,10 @@ export default function Index() {
                             <MapPin className="w-6 h-6" />
                             <span className="text-xs">GPS Track</span>
                           </Button>
-                          <Button className="h-16 bg-success hover:bg-success/90 flex-col gap-1">
+                          <Button
+                            className="h-16 bg-success hover:bg-success/90 flex-col gap-1"
+                            onClick={() => setShowSafeCab(true)}
+                          >
                             <Car className="w-6 h-6" />
                             <span className="text-xs">SafeCab</span>
                           </Button>
