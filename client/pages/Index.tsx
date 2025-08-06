@@ -453,10 +453,10 @@ export default function Index() {
 
       {/* SafeCab Booking Dialog */}
       <Dialog open={showSafeCab} onOpenChange={setShowSafeCab}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-md rounded-modern-lg shadow-soft-xl border border-blue-200/50">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Car className="w-5 h-5 text-success" />
+            <DialogTitle className="flex items-center gap-2 text-slate-800">
+              <Car className="w-5 h-5 text-blue-600" />
               Book SafeCab
             </DialogTitle>
           </DialogHeader>
@@ -466,13 +466,13 @@ export default function Index() {
               <div className="space-y-2">
                 <Label htmlFor="pickup">Pickup Location</Label>
                 <div className="relative">
-                  <MapPin className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                  <MapPin className="absolute left-3 top-3 w-4 h-4 text-blue-500" />
                   <Input
                     id="pickup"
                     placeholder="Enter pickup location"
                     value={pickup}
                     onChange={(e) => setPickup(e.target.value)}
-                    className="pl-10"
+                    className="pl-10 rounded-modern border-blue-200 focus:border-blue-400 focus:ring-blue-400"
                   />
                 </div>
               </div>
@@ -480,22 +480,22 @@ export default function Index() {
               <div className="space-y-2">
                 <Label htmlFor="dropoff">Drop-off Location</Label>
                 <div className="relative">
-                  <MapPin className="absolute left-3 top-3 w-4 h-4 text-destructive" />
+                  <MapPin className="absolute left-3 top-3 w-4 h-4 text-red-500" />
                   <Input
                     id="dropoff"
                     placeholder="Enter destination"
                     value={dropoff}
                     onChange={(e) => setDropoff(e.target.value)}
-                    className="pl-10"
+                    className="pl-10 rounded-modern border-blue-200 focus:border-blue-400 focus:ring-blue-400"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="bg-muted/50 p-4 rounded-lg space-y-3">
+            <div className="bg-blue-50 p-4 rounded-modern-lg space-y-3 border border-blue-200/50">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Estimated Fare</span>
-                <span className="text-lg font-bold text-success">{estimatedFare}</span>
+                <span className="text-lg font-bold text-blue-600">{estimatedFare}</span>
               </div>
               <div className="flex justify-between items-center text-sm">
                 <span className="text-muted-foreground">Estimated Time</span>
@@ -504,11 +504,11 @@ export default function Index() {
               <div className="flex justify-between items-center text-sm">
                 <span className="text-muted-foreground">Safety Features</span>
                 <div className="flex gap-1">
-                  <Badge variant="outline" className="text-xs bg-success/10 text-success border-success/20">
+                  <Badge variant="outline" className="text-xs bg-green-50 text-green-600 border-green-200 rounded-modern">
                     <Shield className="w-3 h-3 mr-1" />
                     Tracked
                   </Badge>
-                  <Badge variant="outline" className="text-xs bg-primary/10 text-primary border-primary/20">
+                  <Badge variant="outline" className="text-xs bg-blue-50 text-blue-600 border-blue-200 rounded-modern">
                     <Bell className="w-3 h-3 mr-1" />
                     Alerts
                   </Badge>
@@ -518,19 +518,19 @@ export default function Index() {
 
             <div className="space-y-3">
               <Button
-                className="w-full bg-success hover:bg-success/90 text-success-foreground h-12"
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white h-12 rounded-modern shadow-soft-md hover:shadow-soft-lg transition-all"
                 disabled={!pickup || !dropoff}
               >
                 <Car className="w-4 h-4 mr-2" />
                 Book SafeCab
               </Button>
 
-              <div className="grid grid-cols-2 gap-2">
-                <Button variant="outline" size="sm">
+              <div className="grid grid-cols-2 gap-3">
+                <Button variant="outline" size="sm" className="rounded-modern border-blue-200 text-blue-600 hover:bg-blue-50">
                   <Phone className="w-4 h-4 mr-1" />
                   Call Driver
                 </Button>
-                <Button variant="outline" size="sm">
+                <Button variant="outline" size="sm" className="rounded-modern border-blue-200 text-blue-600 hover:bg-blue-50">
                   <Users className="w-4 h-4 mr-1" />
                   Share Trip
                 </Button>
