@@ -68,6 +68,9 @@ export default function Index() {
   };
 
   const handleCalculatorClick = (value: string) => {
+    // Reset passive trigger on any interaction
+    resetPassiveTrigger();
+
     if (value === "C") {
       setCalculatorDisplay("0");
     } else if (value === "=") {
