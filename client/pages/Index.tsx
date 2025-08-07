@@ -167,6 +167,32 @@ export default function Index() {
     }, 1000);
   };
 
+  // Passive trigger countdown effect
+  useEffect(() => {
+    if (passiveTriggerActive && passiveTriggerCountdown > 0) {
+      const timer = setTimeout(() => {
+        setPassiveTriggerCountdown(prev => {
+          if (prev <= 1) {
+            setShowPassiveAlert(true);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [passiveTriggerActive, passiveTriggerCountdown]);
+
+  // Show passive alert for 5 seconds before triggering
+  useEffect(() => {
+    if (showPassiveAlert) {
+      const timer = setTimeout(() => {
+        triggerPassiveEmergency();
+      }, 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [showPassiveAlert]);
+
   const calculatorButtons = [
     "C", "+/-", "%", "÷",
     "7", "8", "9", "×", 
