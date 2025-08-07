@@ -226,6 +226,60 @@ export default function Index() {
         </div>
       </header>
 
+      {/* Passive Safety Trigger Countdown */}
+      {passiveTriggerActive && passiveTriggerCountdown <= 10 && (
+        <div className="bg-orange-100 border-b border-orange-200 py-2">
+          <div className="container mx-auto px-4">
+            <div className="flex items-center justify-center gap-2 text-orange-800">
+              <AlertTriangle className="w-4 h-4" />
+              <span className="text-sm font-medium">
+                Safety trigger activates in {passiveTriggerCountdown}s - tap calculator to continue
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Passive Alert Dialog */}
+      {showPassiveAlert && (
+        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
+          <Card className="bg-white rounded-modern-lg shadow-soft-xl max-w-md w-full mx-auto animate-in zoom-in-95 duration-200">
+            <CardContent className="p-6 text-center space-y-4">
+              <div className="w-16 h-16 mx-auto bg-red-100 rounded-full flex items-center justify-center animate-pulse">
+                <AlertTriangle className="w-8 h-8 text-red-600" />
+              </div>
+              <h3 className="text-xl font-bold text-red-800">Safety Protocol Activating</h3>
+              <p className="text-slate-700">
+                No interaction detected. Emergency protocols will activate automatically:
+              </p>
+              <div className="text-left space-y-2 text-sm text-slate-600">
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="w-4 h-4 text-green-600" />
+                  <span>Location sharing with guardians</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="w-4 h-4 text-green-600" />
+                  <span>Emergency alert activation</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="w-4 h-4 text-green-600" />
+                  <span>Automatic notification to authorities</span>
+                </div>
+              </div>
+              <Button
+                onClick={resetPassiveTrigger}
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-modern"
+              >
+                I'm Safe - Cancel Emergency
+              </Button>
+              <p className="text-xs text-slate-500">
+                This feature protects you if your phone is taken
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
