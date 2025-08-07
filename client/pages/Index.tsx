@@ -980,8 +980,106 @@ export default function Index() {
                     </div>
                   </div>
 
+                  {/* Advanced Safety Features */}
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-2 gap-3">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="rounded-modern border-green-200 text-green-600 hover:bg-green-50"
+                        onClick={() => {
+                          setCabRouteActive(!cabRouteActive);
+                          if (!cabRouteActive) {
+                            setExpectedRoute([
+                              currentLocation,
+                              { lat: currentLocation.lat + 0.01, lng: currentLocation.lng + 0.01 }
+                            ]);
+                          }
+                        }}
+                      >
+                        <MapPin className="w-4 h-4 mr-1" />
+                        {cabRouteActive ? 'Stop Route' : 'Monitor Route'}
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="rounded-modern border-purple-200 text-purple-600 hover:bg-purple-50"
+                        onClick={() => {
+                          if (isLiveStreamActive) {
+                            stopLiveGuardianFeed();
+                          } else {
+                            startLiveGuardianFeed();
+                          }
+                        }}
+                      >
+                        <Camera className="w-4 h-4 mr-1" />
+                        {isLiveStreamActive ? 'Stop Feed' : 'Live Feed'}
+                      </Button>
+                    </div>
+
+                    {cabRouteActive && (
+                      <Card className="bg-green-50 border border-green-200 rounded-modern">
+                        <CardContent className="p-3">
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between text-sm">
+                              <span className="text-green-800 font-medium">Route Monitoring</span>
+                              <span className="text-green-600">{currentRouteDeviation.toFixed(0)}m deviation</span>
+                            </div>
+                            {currentRouteDeviation > 200 && (
+                              <div className="bg-orange-100 border border-orange-200 rounded p-2 text-xs text-orange-800">
+                                <AlertTriangle className="w-3 h-3 inline mr-1" />
+                                Route deviation - guardians alerted
+                              </div>
+                            )}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    )}
+
+                    {guardianFeedActive && (
+                      <Card className="bg-purple-50 border border-purple-200 rounded-modern">
+                        <CardContent className="p-3">
+                          <div className="flex items-center gap-2 text-sm text-purple-800">
+                            <div className="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
+                            <span className="font-medium">Live guardian feed active</span>
+                          </div>
+                          <div className="text-xs text-purple-600 mt-1">
+                            Silent video stream • Audio disabled for discretion
+                          </div>
+                        </CardContent>
+                      </Card>
+                    )}
+
+                    {/* Ride End Timer */}
+                    <div className="space-y-2">
+                      <Label className="text-sm font-medium">Auto Check-in Timer</Label>
+                      <div className="flex gap-2">
+                        <Input
+                          type="number"
+                          placeholder="30"
+                          className="flex-1 rounded-modern text-sm"
+                          onChange={(e) => setRideEndTimer(Number(e.target.value) * 60)}
+                        />
+                        <span className="text-xs text-slate-500 flex items-center">min</span>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="rounded-modern border-amber-200 text-amber-600 hover:bg-amber-50"
+                          onClick={() => setRideEndTimer(30 * 60)}
+                        >
+                          <Timer className="w-4 h-4" />
+                        </Button>
+                      </div>
+                      {rideEndTimer > 0 && (
+                        <div className="text-xs text-amber-600 bg-amber-50 rounded p-2">
+                          ⏰ Auto check-in in {Math.ceil(rideEndTimer / 60)} minutes
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
                   <div className="text-xs text-slate-500 text-center">
-                    🛡️ All SafeCab rides include automatic GPS tracking and guardian alerts
+                    🛡️ Advanced cab safety: route monitoring, live feeds, auto check-ins
                   </div>
                 </CardContent>
               </Card>
