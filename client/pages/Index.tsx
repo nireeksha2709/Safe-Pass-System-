@@ -517,6 +517,63 @@ export default function Index() {
 
           {/* Home Tab */}
           <TabsContent value="home" className="space-y-8">
+            {/* Risk Level Indicator */}
+            <Card className={`${getRiskConfig(riskLevel).bgColor} ${getRiskConfig(riskLevel).borderColor} border-2 rounded-modern-lg shadow-soft-lg`}>
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className={`w-12 h-12 ${getRiskConfig(riskLevel).badgeColor} rounded-full flex items-center justify-center shadow-soft`}>
+                      {riskLevel === "low" && <CheckCircle className="w-6 h-6 text-white" />}
+                      {riskLevel === "moderate" && <AlertTriangle className="w-6 h-6 text-white" />}
+                      {riskLevel === "high" && <AlertTriangle className="w-6 h-6 text-white" />}
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h3 className={`text-lg font-bold ${getRiskConfig(riskLevel).textColor}`}>
+                          {getRiskConfig(riskLevel).label}
+                        </h3>
+                        <Badge className={`${getRiskConfig(riskLevel).badgeColor} text-white border-0 text-xs`}>
+                          {riskLevel.toUpperCase()}
+                        </Badge>
+                      </div>
+                      <p className={`text-sm ${getRiskConfig(riskLevel).textColor} opacity-80`}>
+                        {getRiskConfig(riskLevel).description}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className={`text-xs ${getRiskConfig(riskLevel).textColor} opacity-70 mb-1`}>
+                      Risk Assessment
+                    </div>
+                    <div className={`text-xs ${getRiskConfig(riskLevel).textColor} font-medium`}>
+                      {getRiskConfig(riskLevel).alertNote}
+                    </div>
+                  </div>
+                </div>
+
+                {riskLevel === "high" && (
+                  <div className="mt-3 pt-3 border-t border-red-200">
+                    <div className="flex items-center gap-2 text-red-700">
+                      <Bell className="w-4 h-4" />
+                      <span className="text-sm font-medium">Enhanced safety protocols active</span>
+                    </div>
+                    <div className="text-xs text-red-600 mt-1">
+                      Passive trigger reduced to 10 seconds • Guardian alerts more sensitive
+                    </div>
+                  </div>
+                )}
+
+                {riskLevel === "moderate" && (
+                  <div className="mt-3 pt-3 border-t border-orange-200">
+                    <div className="flex items-center gap-2 text-orange-700">
+                      <Shield className="w-4 h-4" />
+                      <span className="text-sm font-medium">Increased vigilance recommended</span>
+                    </div>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
             <div className="grid lg:grid-cols-2 gap-8 items-center">
               <div className="space-y-6">
                 <div className="space-y-4">
