@@ -513,31 +513,15 @@ export default function Index() {
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <h3 className="font-medium text-slate-800">Calculator</h3>
-                      <div className="flex items-center gap-2">
-                        {!isUnlocked && (
-                          <div className="text-xs text-slate-400">Enter 777 to unlock</div>
-                        )}
-                        {networkStatus === "offline" && (
-                          <Badge variant="outline" className="text-xs bg-orange-50 text-orange-600 border-orange-200">
-                            <AlertTriangle className="w-3 h-3 mr-1" />
-                            Offline
-                          </Badge>
-                        )}
-                        {isUnlocked && (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => {
-                              setShowFakeCalculator(!showFakeCalculator);
-                              setShowCalculator(!showCalculator);
-                            }}
-                            className="text-xs text-slate-500 hover:text-blue-600"
-                          >
-                            <Eye className="w-4 h-4 mr-1" />
-                            {showFakeCalculator ? 'Show Safety' : 'Show Calculator'}
-                          </Button>
-                        )}
-                      </div>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setShowCalculator(!showCalculator)}
+                        className="text-xs text-slate-500 hover:text-blue-600"
+                      >
+                        <Eye className="w-4 h-4 mr-1" />
+                        {showCalculator ? 'Show Safety' : 'Show Calculator'}
+                      </Button>
                     </div>
                     
                     {showCalculator ? (
@@ -980,106 +964,8 @@ export default function Index() {
                     </div>
                   </div>
 
-                  {/* Advanced Safety Features */}
-                  <div className="space-y-3">
-                    <div className="grid grid-cols-2 gap-3">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="rounded-modern border-green-200 text-green-600 hover:bg-green-50"
-                        onClick={() => {
-                          setCabRouteActive(!cabRouteActive);
-                          if (!cabRouteActive) {
-                            setExpectedRoute([
-                              currentLocation,
-                              { lat: currentLocation.lat + 0.01, lng: currentLocation.lng + 0.01 }
-                            ]);
-                          }
-                        }}
-                      >
-                        <MapPin className="w-4 h-4 mr-1" />
-                        {cabRouteActive ? 'Stop Route' : 'Monitor Route'}
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="rounded-modern border-purple-200 text-purple-600 hover:bg-purple-50"
-                        onClick={() => {
-                          if (isLiveStreamActive) {
-                            stopLiveGuardianFeed();
-                          } else {
-                            startLiveGuardianFeed();
-                          }
-                        }}
-                      >
-                        <Camera className="w-4 h-4 mr-1" />
-                        {isLiveStreamActive ? 'Stop Feed' : 'Live Feed'}
-                      </Button>
-                    </div>
-
-                    {cabRouteActive && (
-                      <Card className="bg-green-50 border border-green-200 rounded-modern">
-                        <CardContent className="p-3">
-                          <div className="space-y-2">
-                            <div className="flex items-center justify-between text-sm">
-                              <span className="text-green-800 font-medium">Route Monitoring</span>
-                              <span className="text-green-600">{currentRouteDeviation.toFixed(0)}m deviation</span>
-                            </div>
-                            {currentRouteDeviation > 200 && (
-                              <div className="bg-orange-100 border border-orange-200 rounded p-2 text-xs text-orange-800">
-                                <AlertTriangle className="w-3 h-3 inline mr-1" />
-                                Route deviation - guardians alerted
-                              </div>
-                            )}
-                          </div>
-                        </CardContent>
-                      </Card>
-                    )}
-
-                    {guardianFeedActive && (
-                      <Card className="bg-purple-50 border border-purple-200 rounded-modern">
-                        <CardContent className="p-3">
-                          <div className="flex items-center gap-2 text-sm text-purple-800">
-                            <div className="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
-                            <span className="font-medium">Live guardian feed active</span>
-                          </div>
-                          <div className="text-xs text-purple-600 mt-1">
-                            Silent video stream • Audio disabled for discretion
-                          </div>
-                        </CardContent>
-                      </Card>
-                    )}
-
-                    {/* Ride End Timer */}
-                    <div className="space-y-2">
-                      <Label className="text-sm font-medium">Auto Check-in Timer</Label>
-                      <div className="flex gap-2">
-                        <Input
-                          type="number"
-                          placeholder="30"
-                          className="flex-1 rounded-modern text-sm"
-                          onChange={(e) => setRideEndTimer(Number(e.target.value) * 60)}
-                        />
-                        <span className="text-xs text-slate-500 flex items-center">min</span>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="rounded-modern border-amber-200 text-amber-600 hover:bg-amber-50"
-                          onClick={() => setRideEndTimer(30 * 60)}
-                        >
-                          <Timer className="w-4 h-4" />
-                        </Button>
-                      </div>
-                      {rideEndTimer > 0 && (
-                        <div className="text-xs text-amber-600 bg-amber-50 rounded p-2">
-                          ⏰ Auto check-in in {Math.ceil(rideEndTimer / 60)} minutes
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
                   <div className="text-xs text-slate-500 text-center">
-                    🛡️ Advanced cab safety: route monitoring, live feeds, auto check-ins
+                    🛡️ All SafeCab rides include automatic GPS tracking and guardian alerts
                   </div>
                 </CardContent>
               </Card>
@@ -1258,57 +1144,6 @@ export default function Index() {
                     <span>Audio</span>
                   </div>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      )}
-
-      {/* Live Guardian Feed Status */}
-      {guardianFeedActive && !isRecording && (
-        <div className="fixed top-4 right-4 z-40">
-          <Card className="bg-purple-50 border border-purple-200 rounded-modern-lg shadow-soft-lg">
-            <CardContent className="p-3">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
-                  <Camera className="w-4 h-4 text-white" />
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-purple-800 flex items-center gap-1">
-                    <div className="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
-                    Guardian Feed
-                  </div>
-                  <div className="text-xs text-purple-600">Silent video stream</div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      )}
-
-      {/* Stealth Mode Indicator */}
-      {!isUnlocked && (
-        <div className="fixed bottom-20 left-4 z-30">
-          <div className="bg-slate-800/80 backdrop-blur text-white px-3 py-1 rounded-full text-xs flex items-center gap-1">
-            <Lock className="w-3 h-3" />
-            <span>Stealth Mode</span>
-          </div>
-        </div>
-      )}
-
-      {/* Offline Alert Queue Status */}
-      {offlineAlertQueue.length > 0 && (
-        <div className="fixed bottom-4 right-4 z-40">
-          <Card className="bg-orange-50 border border-orange-200 rounded-modern shadow-soft">
-            <CardContent className="p-3">
-              <div className="flex items-center gap-2 text-orange-800">
-                <AlertTriangle className="w-4 h-4" />
-                <span className="text-sm font-medium">
-                  {offlineAlertQueue.length} alerts queued
-                </span>
-              </div>
-              <div className="text-xs text-orange-600 mt-1">
-                Will send when online
               </div>
             </CardContent>
           </Card>
