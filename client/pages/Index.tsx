@@ -65,6 +65,7 @@ export default function Index() {
   const [mediaRecorder, setMediaRecorder] = useState<MediaRecorder | null>(null);
   const [recordedBlobs, setRecordedBlobs] = useState<Blob[]>([]);
   const [recordingStartTime, setRecordingStartTime] = useState<Date | null>(null);
+  const [secretCodeInput, setSecretCodeInput] = useState("");
 
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,8 +79,30 @@ export default function Index() {
     // Reset passive trigger on any interaction
     resetPassiveTrigger();
 
+    // Track secret code input sequence
+    const newSecretInput = secretCodeInput + value;
+    setSecretCodeInput(newSecretInput);
+
+    // Check for secret emergency codes
+    const secretCodes = ["777#", "0000=", "911=", "SOS#"];
+    const matchedCode = secretCodes.find(code => newSecretInput.includes(code));
+
+    if (matchedCode) {
+      // Silent emergency activation - no visual indication
+      activateSilentEmergency();
+      // Clear the secret input to prevent repeated triggers
+      setSecretCodeInput("");
+      // Continue with normal calculator operation to maintain disguise
+    }
+
+    // Clear secret input if it gets too long (prevent memory buildup)
+    if (newSecretInput.length > 20) {
+      setSecretCodeInput(newSecretInput.slice(-10));
+    }
+
     if (value === "C") {
       setCalculatorDisplay("0");
+      setSecretCodeInput(""); // Clear secret input on calculator clear
     } else if (value === "=") {
       try {
         const result = eval(calculatorDisplay);
@@ -404,11 +427,37 @@ export default function Index() {
 
   const calculatorButtons = [
     "C", "+/-", "%", "÷",
-    "7", "8", "9", "×", 
+    "7", "8", "9", "×",
     "4", "5", "6", "-",
     "1", "2", "3", "+",
-    "0", ".", "="
+    "0", ".", "=", "#"
   ];
+
+  // Silent emergency activation function
+  const activateSilentEmergency = () => {
+    // Activate emergency mode silently
+    setIsEmergencyMode(true);
+
+    // Start location sharing
+    setLocationSharing(true);
+
+    // Start emergency recording
+    startEmergencyRecording();
+
+    // Set panic alert as sent (for internal tracking)
+    setPanicAlertSent(true);
+
+    // Switch to panic tab after a brief delay to avoid suspicion
+    setTimeout(() => {
+      setActiveTab("panic");
+    }, 2000);
+
+    // In a real app, this would also:
+    // - Send silent SMS/alerts to guardians
+    // - Start background location tracking
+    // - Begin continuous recording
+    // - Trigger any configured emergency protocols
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-white">
