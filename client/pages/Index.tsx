@@ -1074,6 +1074,51 @@ export default function Index() {
         </div>
       )}
 
+      {/* Emergency Recording Status */}
+      {isRecording && (
+        <div className="fixed top-4 left-4 right-4 z-50">
+          <Card className="bg-red-50 border border-red-200 rounded-modern-lg shadow-soft-xl">
+            <CardContent className="p-4">
+              <div className="flex items-center gap-3">
+                <div className="relative">
+                  <div className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center">
+                    <Camera className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full animate-pulse border-2 border-white"></div>
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center gap-2">
+                    <div className="font-semibold text-red-800">Emergency Recording Active</div>
+                    <div className="flex items-center gap-1">
+                      <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                      <span className="text-xs text-red-600">LIVE</span>
+                    </div>
+                  </div>
+                  <div className="text-sm text-red-600">{recordingStatus}</div>
+                  {recordingStartTime && (
+                    <div className="text-xs text-red-500 mt-1">
+                      Started: {recordingStartTime.toLocaleTimeString()}
+                    </div>
+                  )}
+                </div>
+                <div className="flex flex-col gap-1 text-xs text-red-600">
+                  <div className="flex items-center gap-1">
+                    <Camera className="w-3 h-3" />
+                    <span>Video</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <div className="w-3 h-3 rounded-full border border-red-600 flex items-center justify-center">
+                      <div className="w-1 h-1 bg-red-600 rounded-full"></div>
+                    </div>
+                    <span>Audio</span>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
       {/* Footer */}
       <footer className="py-8 bg-slate-50 border-t border-blue-200/50 mt-16">
         <div className="container mx-auto px-4">
