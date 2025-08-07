@@ -639,7 +639,7 @@ export default function Index() {
                     </div>
                   </Button>
 
-                  <div className="grid grid-cols-3 gap-4 text-sm text-slate-500 max-w-lg mx-auto">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-slate-500 max-w-2xl mx-auto">
                     <div className="text-center">
                       <Users className="w-6 h-6 mx-auto mb-1" />
                       <span>Alerts guardians</span>
@@ -649,10 +649,41 @@ export default function Index() {
                       <span>Shares location</span>
                     </div>
                     <div className="text-center">
+                      <Camera className="w-6 h-6 mx-auto mb-1" />
+                      <span>Records evidence</span>
+                    </div>
+                    <div className="text-center">
                       <Phone className="w-6 h-6 mx-auto mb-1" />
                       <span>Calls emergency</span>
                     </div>
                   </div>
+
+                  <Card className="bg-blue-50 border border-blue-200 rounded-modern-lg max-w-2xl mx-auto">
+                    <CardContent className="p-4">
+                      <h4 className="font-semibold text-blue-800 mb-2 flex items-center gap-2">
+                        <Camera className="w-4 h-4" />
+                        Emergency Evidence Recording
+                      </h4>
+                      <div className="text-sm text-blue-700 space-y-1">
+                        <div className="flex items-center gap-2">
+                          <CheckCircle className="w-3 h-3" />
+                          <span>Automatically starts camera and microphone recording</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <CheckCircle className="w-3 h-3" />
+                          <span>Records 20-30 seconds of video and audio evidence</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <CheckCircle className="w-3 h-3" />
+                          <span>Sends evidence + GPS location to emergency contacts</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <CheckCircle className="w-3 h-3" />
+                          <span>Works silently in background during emergency</span>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
                 </div>
               )}
             </div>
