@@ -51,6 +51,7 @@ export default function Index() {
   const [isDialing, setIsDialing] = useState(false);
   const [currentCall, setCurrentCall] = useState("");
   const [activeTab, setActiveTab] = useState("home");
+  const [riskLevel, setRiskLevel] = useState<"low" | "moderate" | "high">("low");
   const [showComingSoon, setShowComingSoon] = useState(false);
   const [comingSoonMessage, setComingSoonMessage] = useState("");
   const [showSafetyTimer, setShowSafetyTimer] = useState(false);
