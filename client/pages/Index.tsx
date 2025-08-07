@@ -58,6 +58,12 @@ export default function Index() {
   const [passiveTriggerActive, setPassiveTriggerActive] = useState(true);
   const [passiveTriggerCountdown, setPassiveTriggerCountdown] = useState(15);
   const [showPassiveAlert, setShowPassiveAlert] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordingStatus, setRecordingStatus] = useState("");
+  const [mediaStream, setMediaStream] = useState<MediaStream | null>(null);
+  const [mediaRecorder, setMediaRecorder] = useState<MediaRecorder | null>(null);
+  const [recordedBlobs, setRecordedBlobs] = useState<Blob[]>([]);
+  const [recordingStartTime, setRecordingStartTime] = useState<Date | null>(null);
 
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -88,7 +94,10 @@ export default function Index() {
   const handlePanicAlert = () => {
     setIsEmergencyMode(true);
     setPanicAlertSent(true);
-    
+
+    // Start emergency recording when panic alert is triggered
+    startEmergencyRecording();
+
     setTimeout(() => {
       setIsEmergencyMode(false);
       setTimeout(() => {
@@ -161,6 +170,7 @@ export default function Index() {
     // Activate all emergency protocols
     setLocationSharing(true);
     handlePanicAlert();
+    startEmergencyRecording();
     // Simulate location sharing with guardians
     setTimeout(() => {
       setCurrentLocation({
@@ -168,6 +178,117 @@ export default function Index() {
         lng: -74.0060 + (Math.random() - 0.5) * 0.01
       });
     }, 1000);
+  };
+
+  const startEmergencyRecording = async () => {
+    try {
+      setRecordingStatus("Requesting camera and microphone access...");
+      setIsRecording(true);
+      setRecordingStartTime(new Date());
+
+      // Request camera and microphone access
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: "environment", // Try back camera first
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        },
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          sampleRate: 44100
+        }
+      });
+
+      setMediaStream(stream);
+      setRecordingStatus("Recording video and audio...");
+
+      // Set up MediaRecorder
+      const recorder = new MediaRecorder(stream, {
+        mimeType: 'video/webm;codecs=vp9,opus'
+      });
+
+      const blobs: Blob[] = [];
+
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) {
+          blobs.push(event.data);
+        }
+      };
+
+      recorder.onstop = () => {
+        setRecordedBlobs(blobs);
+        setRecordingStatus("Processing and sending evidence...");
+        sendEmergencyEvidence(blobs);
+      };
+
+      setMediaRecorder(recorder);
+      recorder.start(1000); // Collect data every second
+
+      // Automatically stop recording after 25 seconds
+      setTimeout(() => {
+        if (recorder.state === 'recording') {
+          recorder.stop();
+          stream.getTracks().forEach(track => track.stop());
+          setMediaStream(null);
+        }
+      }, 25000);
+
+    } catch (error) {
+      console.error('Failed to start recording:', error);
+      setRecordingStatus("Recording failed - sending location alert");
+      sendLocationAlert();
+    }
+  };
+
+  const sendEmergencyEvidence = async (blobs: Blob[]) => {
+    try {
+      // Combine all blobs into a single video file
+      const videoBlob = new Blob(blobs, { type: 'video/webm' });
+      const videoSize = (videoBlob.size / 1024 / 1024).toFixed(2); // Size in MB
+
+      // Simulate sending to emergency contact
+      setRecordingStatus(`Sending ${videoSize}MB evidence file...`);
+
+      // Simulate upload progress
+      for (let i = 0; i <= 100; i += 20) {
+        await new Promise(resolve => setTimeout(resolve, 200));
+        setRecordingStatus(`Uploading evidence: ${i}%`);
+      }
+
+      // Simulate successful transmission
+      setRecordingStatus("Evidence sent successfully!");
+
+      // Show completion message
+      setTimeout(() => {
+        setIsRecording(false);
+        setRecordingStatus("");
+      }, 3000);
+
+    } catch (error) {
+      console.error('Failed to send evidence:', error);
+      setRecordingStatus("Upload failed - sending location alert");
+      sendLocationAlert();
+    }
+  };
+
+  const sendLocationAlert = () => {
+    const timestamp = new Date().toISOString();
+    const locationData = {
+      latitude: currentLocation.lat,
+      longitude: currentLocation.lng,
+      timestamp: timestamp,
+      accuracy: "±3m",
+      emergency: true
+    };
+
+    setRecordingStatus(`Emergency alert sent with location data`);
+
+    // Simulate sending location-only alert
+    setTimeout(() => {
+      setIsRecording(false);
+      setRecordingStatus("");
+    }, 3000);
   };
 
   // Passive trigger countdown effect
