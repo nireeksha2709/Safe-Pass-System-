@@ -282,7 +282,10 @@ export default function Index() {
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+        <Tabs value={activeTab} onValueChange={(value) => {
+          resetPassiveTrigger();
+          setActiveTab(value);
+        }} className="w-full">
           <TabsList className="grid w-full grid-cols-5 mb-8 bg-white/80 backdrop-blur border border-blue-200/50 rounded-modern-lg p-2 shadow-soft">
             <TabsTrigger value="home" className="flex items-center gap-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white rounded-modern">
               <Home className="w-4 h-4" />
