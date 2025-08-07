@@ -571,6 +571,14 @@ export default function Index() {
                     </div>
                   </div>
                 )}
+
+                <div className="mt-3 pt-3 border-t border-slate-200">
+                  <div className="text-center">
+                    <span className="text-xs text-slate-500 font-medium">
+                      Powered by AI Risk Engine (Beta)
+                    </span>
+                  </div>
+                </div>
               </CardContent>
             </Card>
 
