@@ -329,14 +329,20 @@ export default function Index() {
                 
                 <div className="grid grid-cols-2 gap-4">
                   <Button
-                    onClick={() => setActiveTab("panic")}
+                    onClick={() => {
+                      resetPassiveTrigger();
+                      setActiveTab("panic");
+                    }}
                     className="h-14 bg-red-600 hover:bg-red-700 text-white rounded-modern shadow-soft-md"
                   >
                     <Bell className="w-5 h-5 mr-2" />
                     Emergency Mode
                   </Button>
                   <Button
-                    onClick={() => setActiveTab("location")}
+                    onClick={() => {
+                      resetPassiveTrigger();
+                      setActiveTab("location");
+                    }}
                     variant="outline"
                     className="h-14 border-blue-200 text-blue-600 hover:bg-blue-50 rounded-modern"
                   >
@@ -347,14 +353,20 @@ export default function Index() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <Button
-                    onClick={() => showComingSoonPopup("Interactive Demo")}
+                    onClick={() => {
+                      resetPassiveTrigger();
+                      showComingSoonPopup("Interactive Demo");
+                    }}
                     className="h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-modern shadow-soft-md"
                   >
                     <ArrowRight className="w-4 h-4 mr-2" />
                     Try Demo
                   </Button>
                   <Button
-                    onClick={() => showComingSoonPopup("Early Access Program")}
+                    onClick={() => {
+                      resetPassiveTrigger();
+                      showComingSoonPopup("Early Access Program");
+                    }}
                     variant="outline"
                     className="h-12 border-blue-200 text-blue-600 hover:bg-blue-50 rounded-modern"
                   >
