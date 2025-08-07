@@ -1264,6 +1264,57 @@ export default function Index() {
         </div>
       )}
 
+      {/* Live Guardian Feed Status */}
+      {guardianFeedActive && !isRecording && (
+        <div className="fixed top-4 right-4 z-40">
+          <Card className="bg-purple-50 border border-purple-200 rounded-modern-lg shadow-soft-lg">
+            <CardContent className="p-3">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                  <Camera className="w-4 h-4 text-white" />
+                </div>
+                <div>
+                  <div className="text-sm font-semibold text-purple-800 flex items-center gap-1">
+                    <div className="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
+                    Guardian Feed
+                  </div>
+                  <div className="text-xs text-purple-600">Silent video stream</div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Stealth Mode Indicator */}
+      {!isUnlocked && (
+        <div className="fixed bottom-20 left-4 z-30">
+          <div className="bg-slate-800/80 backdrop-blur text-white px-3 py-1 rounded-full text-xs flex items-center gap-1">
+            <Lock className="w-3 h-3" />
+            <span>Stealth Mode</span>
+          </div>
+        </div>
+      )}
+
+      {/* Offline Alert Queue Status */}
+      {offlineAlertQueue.length > 0 && (
+        <div className="fixed bottom-4 right-4 z-40">
+          <Card className="bg-orange-50 border border-orange-200 rounded-modern shadow-soft">
+            <CardContent className="p-3">
+              <div className="flex items-center gap-2 text-orange-800">
+                <AlertTriangle className="w-4 h-4" />
+                <span className="text-sm font-medium">
+                  {offlineAlertQueue.length} alerts queued
+                </span>
+              </div>
+              <div className="text-xs text-orange-600 mt-1">
+                Will send when online
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
       {/* Footer */}
       <footer className="py-8 bg-slate-50 border-t border-blue-200/50 mt-16">
         <div className="container mx-auto px-4">
