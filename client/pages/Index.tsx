@@ -513,15 +513,31 @@ export default function Index() {
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <h3 className="font-medium text-slate-800">Calculator</h3>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setShowCalculator(!showCalculator)}
-                        className="text-xs text-slate-500 hover:text-blue-600"
-                      >
-                        <Eye className="w-4 h-4 mr-1" />
-                        {showCalculator ? 'Show Safety' : 'Show Calculator'}
-                      </Button>
+                      <div className="flex items-center gap-2">
+                        {!isUnlocked && (
+                          <div className="text-xs text-slate-400">Enter 777 to unlock</div>
+                        )}
+                        {networkStatus === "offline" && (
+                          <Badge variant="outline" className="text-xs bg-orange-50 text-orange-600 border-orange-200">
+                            <AlertTriangle className="w-3 h-3 mr-1" />
+                            Offline
+                          </Badge>
+                        )}
+                        {isUnlocked && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => {
+                              setShowFakeCalculator(!showFakeCalculator);
+                              setShowCalculator(!showCalculator);
+                            }}
+                            className="text-xs text-slate-500 hover:text-blue-600"
+                          >
+                            <Eye className="w-4 h-4 mr-1" />
+                            {showFakeCalculator ? 'Show Safety' : 'Show Calculator'}
+                          </Button>
+                        )}
+                      </div>
                     </div>
                     
                     {showCalculator ? (
