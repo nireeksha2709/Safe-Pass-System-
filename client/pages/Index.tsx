@@ -159,6 +159,90 @@ export default function Index() {
     return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
   };
 
+  const calculateRiskLevel = () => {
+    const currentHour = new Date().getHours();
+    const dayOfWeek = new Date().getDay();
+
+    // Mock location risk factors (could be replaced with actual location data)
+    const locationRiskFactors = ["downtown", "industrial", "residential"];
+    const currentArea = locationRiskFactors[Math.floor(Math.random() * locationRiskFactors.length)];
+
+    // Risk calculation based on time and mock location
+    let risk: "low" | "moderate" | "high" = "low";
+
+    // High risk: Late night (10PM-5AM) or early morning (5AM-7AM)
+    if ((currentHour >= 22 || currentHour < 5)) {
+      risk = "high";
+    }
+    // Moderate risk: Evening (7PM-10PM) or very early morning (5AM-7AM)
+    else if ((currentHour >= 19 && currentHour < 22) || (currentHour >= 5 && currentHour < 7)) {
+      risk = "moderate";
+    }
+    // Weekend late hours increase risk
+    else if ((dayOfWeek === 0 || dayOfWeek === 6) && (currentHour >= 20 || currentHour < 8)) {
+      risk = currentHour >= 23 || currentHour < 6 ? "high" : "moderate";
+    }
+
+    // Location-based risk factors (mock)
+    if (currentArea === "industrial" && risk === "low") {
+      risk = "moderate";
+    } else if (currentArea === "downtown" && currentHour >= 21) {
+      risk = "high";
+    }
+
+    return risk;
+  };
+
+  // Update risk level periodically
+  useEffect(() => {
+    const updateRisk = () => {
+      setRiskLevel(calculateRiskLevel());
+    };
+
+    updateRisk(); // Initial calculation
+    const interval = setInterval(updateRisk, 60000); // Update every minute
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const getRiskConfig = (level: "low" | "moderate" | "high") => {
+    switch (level) {
+      case "low":
+        return {
+          label: "Low Risk Zone",
+          description: "You're in a relatively safe area",
+          bgColor: "bg-green-50",
+          borderColor: "border-green-200",
+          textColor: "text-green-800",
+          badgeColor: "bg-green-500",
+          icon: CheckCircle,
+          alertNote: "Standard alert timing active"
+        };
+      case "moderate":
+        return {
+          label: "Moderate Risk Zone",
+          description: "Exercise normal caution in this area",
+          bgColor: "bg-orange-50",
+          borderColor: "border-orange-200",
+          textColor: "text-orange-800",
+          badgeColor: "bg-orange-500",
+          icon: AlertTriangle,
+          alertNote: "Alerts trigger 25% faster in this mode"
+        };
+      case "high":
+        return {
+          label: "High Risk Zone",
+          description: "You're in a potentially unsafe area",
+          bgColor: "bg-red-50",
+          borderColor: "border-red-200",
+          textColor: "text-red-800",
+          badgeColor: "bg-red-500",
+          icon: AlertTriangle,
+          alertNote: "Alerts trigger 50% faster in this mode"
+        };
+    }
+  };
+
   const resetPassiveTrigger = () => {
     setPassiveTriggerActive(false);
     setPassiveTriggerCountdown(15);
