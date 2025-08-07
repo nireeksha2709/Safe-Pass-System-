@@ -55,6 +55,9 @@ export default function Index() {
   const [comingSoonMessage, setComingSoonMessage] = useState("");
   const [showSafetyTimer, setShowSafetyTimer] = useState(false);
   const [isEmergencyCall, setIsEmergencyCall] = useState(false);
+  const [passiveTriggerActive, setPassiveTriggerActive] = useState(true);
+  const [passiveTriggerCountdown, setPassiveTriggerCountdown] = useState(15);
+  const [showPassiveAlert, setShowPassiveAlert] = useState(false);
 
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -141,6 +144,27 @@ export default function Index() {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
     return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+  };
+
+  const resetPassiveTrigger = () => {
+    setPassiveTriggerActive(false);
+    setPassiveTriggerCountdown(15);
+    setShowPassiveAlert(false);
+  };
+
+  const triggerPassiveEmergency = () => {
+    setPassiveTriggerActive(false);
+    setShowPassiveAlert(false);
+    // Activate all emergency protocols
+    setLocationSharing(true);
+    handlePanicAlert();
+    // Simulate location sharing with guardians
+    setTimeout(() => {
+      setCurrentLocation({
+        lat: 40.7128 + (Math.random() - 0.5) * 0.01,
+        lng: -74.0060 + (Math.random() - 0.5) * 0.01
+      });
+    }, 1000);
   };
 
   const calculatorButtons = [
