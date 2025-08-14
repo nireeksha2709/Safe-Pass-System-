@@ -1199,8 +1199,8 @@ export default function Index() {
                         <div className="font-semibold text-blue-800">Calling {currentCall}...</div>
                         <div className="text-sm text-blue-600">Connecting to emergency contact</div>
                       </div>
-                      <Button 
-                        variant="outline" 
+                      <Button
+                        variant="outline"
                         size="sm"
                         onClick={() => {
                           setIsDialing(false);
@@ -1213,6 +1213,83 @@ export default function Index() {
                   </CardContent>
                 </Card>
               )}
+
+              {/* Permissions Management Section */}
+              <div className="mt-12">
+                <h3 className="text-2xl font-bold text-slate-800 mb-4 text-center">App Permissions</h3>
+                <p className="text-slate-600 text-center mb-6">
+                  Grant permissions for enhanced emergency recording capabilities
+                </p>
+
+                <Card className="max-w-2xl mx-auto rounded-modern-lg shadow-soft-lg border border-blue-200/50">
+                  <CardContent className="p-6 space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="flex items-center justify-between p-4 bg-slate-50 rounded-modern">
+                        <div className="flex items-center gap-3">
+                          <Camera className="w-5 h-5 text-slate-600" />
+                          <div>
+                            <div className="font-medium text-slate-800">Camera</div>
+                            <div className="text-xs text-slate-500">Emergency video recording</div>
+                          </div>
+                        </div>
+                        <div className={`px-2 py-1 rounded-full text-xs font-medium ${
+                          permissionStatus.camera === 'granted'
+                            ? 'bg-green-100 text-green-700'
+                            : permissionStatus.camera === 'denied'
+                            ? 'bg-red-100 text-red-700'
+                            : permissionStatus.camera === 'checking'
+                            ? 'bg-blue-100 text-blue-700'
+                            : 'bg-gray-100 text-gray-700'
+                        }`}>
+                          {permissionStatus.camera === 'granted' ? '✓ Granted' :
+                           permissionStatus.camera === 'denied' ? '✗ Denied' :
+                           permissionStatus.camera === 'checking' ? '⋯ Checking' : '? Unknown'}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between p-4 bg-slate-50 rounded-modern">
+                        <div className="flex items-center gap-3">
+                          <div className="w-5 h-5 text-slate-600">🎤</div>
+                          <div>
+                            <div className="font-medium text-slate-800">Microphone</div>
+                            <div className="text-xs text-slate-500">Emergency audio recording</div>
+                          </div>
+                        </div>
+                        <div className={`px-2 py-1 rounded-full text-xs font-medium ${
+                          permissionStatus.microphone === 'granted'
+                            ? 'bg-green-100 text-green-700'
+                            : permissionStatus.microphone === 'denied'
+                            ? 'bg-red-100 text-red-700'
+                            : permissionStatus.microphone === 'checking'
+                            ? 'bg-blue-100 text-blue-700'
+                            : 'bg-gray-100 text-gray-700'
+                        }`}>
+                          {permissionStatus.microphone === 'granted' ? '✓ Granted' :
+                           permissionStatus.microphone === 'denied' ? '✗ Denied' :
+                           permissionStatus.microphone === 'checking' ? '⋯ Checking' : '? Unknown'}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="text-center space-y-3">
+                      <Button
+                        onClick={requestPermissions}
+                        disabled={permissionStatus.camera === 'checking' || permissionStatus.microphone === 'checking'}
+                        className="bg-blue-600 hover:bg-blue-700 text-white rounded-modern"
+                      >
+                        {permissionStatus.camera === 'checking' || permissionStatus.microphone === 'checking'
+                          ? 'Checking Permissions...'
+                          : 'Grant Camera & Microphone Access'}
+                      </Button>
+
+                      <div className="text-xs text-slate-500">
+                        These permissions allow emergency recording when panic mode is activated.
+                        If denied, location-only alerts will still work.
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </TabsContent>
 
