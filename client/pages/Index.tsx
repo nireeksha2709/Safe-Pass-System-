@@ -3,22 +3,27 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { 
-  Calculator, 
-  Shield, 
-  MapPin, 
-  Timer, 
-  Car, 
-  Camera, 
-  Phone, 
-  Cloud, 
-  Bell, 
-  Eye, 
-  Users, 
+import {
+  Calculator,
+  Shield,
+  MapPin,
+  Timer,
+  Car,
+  Camera,
+  Phone,
+  Cloud,
+  Bell,
+  Eye,
+  Users,
   Star,
   ArrowRight,
   ChevronRight,
@@ -26,7 +31,7 @@ import {
   Heart,
   CheckCircle,
   AlertTriangle,
-  Home
+  Home,
 } from "lucide-react";
 
 export default function Index() {
@@ -41,7 +46,10 @@ export default function Index() {
   const [panicAlertSent, setPanicAlertSent] = useState(false);
   const [isEmergencyMode, setIsEmergencyMode] = useState(false);
   const [locationSharing, setLocationSharing] = useState(false);
-  const [currentLocation, setCurrentLocation] = useState({ lat: 40.7128, lng: -74.0060 });
+  const [currentLocation, setCurrentLocation] = useState({
+    lat: 40.7128,
+    lng: -74.006,
+  });
   const [showTimer, setShowTimer] = useState(false);
   const [timerMinutes, setTimerMinutes] = useState(30);
   const [timerActive, setTimerActive] = useState(false);
@@ -51,7 +59,9 @@ export default function Index() {
   const [isDialing, setIsDialing] = useState(false);
   const [currentCall, setCurrentCall] = useState("");
   const [activeTab, setActiveTab] = useState("home");
-  const [riskLevel, setRiskLevel] = useState<"low" | "moderate" | "high">("low");
+  const [riskLevel, setRiskLevel] = useState<"low" | "moderate" | "high">(
+    "low",
+  );
   const [showComingSoon, setShowComingSoon] = useState(false);
   const [comingSoonMessage, setComingSoonMessage] = useState("");
   const [showSafetyTimer, setShowSafetyTimer] = useState(false);
@@ -62,14 +72,18 @@ export default function Index() {
   const [isRecording, setIsRecording] = useState(false);
   const [recordingStatus, setRecordingStatus] = useState("");
   const [mediaStream, setMediaStream] = useState<MediaStream | null>(null);
-  const [mediaRecorder, setMediaRecorder] = useState<MediaRecorder | null>(null);
+  const [mediaRecorder, setMediaRecorder] = useState<MediaRecorder | null>(
+    null,
+  );
   const [recordedBlobs, setRecordedBlobs] = useState<Blob[]>([]);
-  const [recordingStartTime, setRecordingStartTime] = useState<Date | null>(null);
+  const [recordingStartTime, setRecordingStartTime] = useState<Date | null>(
+    null,
+  );
   const [secretCodeInput, setSecretCodeInput] = useState("");
   const [permissionStatus, setPermissionStatus] = useState<{
-    camera: 'unknown' | 'granted' | 'denied' | 'checking';
-    microphone: 'unknown' | 'granted' | 'denied' | 'checking';
-  }>({ camera: 'unknown', microphone: 'unknown' });
+    camera: "unknown" | "granted" | "denied" | "checking";
+    microphone: "unknown" | "granted" | "denied" | "checking";
+  }>({ camera: "unknown", microphone: "unknown" });
 
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -89,7 +103,9 @@ export default function Index() {
 
     // Check for secret emergency codes
     const secretCodes = ["777#", "0000=", "911=", "SOS#"];
-    const matchedCode = secretCodes.find(code => newSecretInput.includes(code));
+    const matchedCode = secretCodes.find((code) =>
+      newSecretInput.includes(code),
+    );
 
     if (matchedCode) {
       // Silent emergency activation - no visual indication
@@ -115,7 +131,7 @@ export default function Index() {
         setCalculatorDisplay("Error");
       }
     } else {
-      setCalculatorDisplay(prev => prev === "0" ? value : prev + value);
+      setCalculatorDisplay((prev) => (prev === "0" ? value : prev + value));
     }
   };
 
@@ -140,7 +156,7 @@ export default function Index() {
       setTimeout(() => {
         setCurrentLocation({
           lat: 40.7128 + (Math.random() - 0.5) * 0.01,
-          lng: -74.0060 + (Math.random() - 0.5) * 0.01
+          lng: -74.006 + (Math.random() - 0.5) * 0.01,
         });
       }, 1000);
     }
@@ -183,7 +199,7 @@ export default function Index() {
   const formatTime = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
-    return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+    return `${minutes.toString().padStart(2, "0")}:${remainingSeconds.toString().padStart(2, "0")}`;
   };
 
   const calculateRiskLevel = () => {
@@ -192,21 +208,30 @@ export default function Index() {
 
     // Mock location risk factors (could be replaced with actual location data)
     const locationRiskFactors = ["downtown", "industrial", "residential"];
-    const currentArea = locationRiskFactors[Math.floor(Math.random() * locationRiskFactors.length)];
+    const currentArea =
+      locationRiskFactors[
+        Math.floor(Math.random() * locationRiskFactors.length)
+      ];
 
     // Risk calculation based on time and mock location
     let risk: "low" | "moderate" | "high" = "low";
 
     // High risk: Late night (10PM-5AM) or early morning (5AM-7AM)
-    if ((currentHour >= 22 || currentHour < 5)) {
+    if (currentHour >= 22 || currentHour < 5) {
       risk = "high";
     }
     // Moderate risk: Evening (7PM-10PM) or very early morning (5AM-7AM)
-    else if ((currentHour >= 19 && currentHour < 22) || (currentHour >= 5 && currentHour < 7)) {
+    else if (
+      (currentHour >= 19 && currentHour < 22) ||
+      (currentHour >= 5 && currentHour < 7)
+    ) {
       risk = "moderate";
     }
     // Weekend late hours increase risk
-    else if ((dayOfWeek === 0 || dayOfWeek === 6) && (currentHour >= 20 || currentHour < 8)) {
+    else if (
+      (dayOfWeek === 0 || dayOfWeek === 6) &&
+      (currentHour >= 20 || currentHour < 8)
+    ) {
       risk = currentHour >= 23 || currentHour < 6 ? "high" : "moderate";
     }
 
@@ -243,7 +268,7 @@ export default function Index() {
           textColor: "text-green-800",
           badgeColor: "bg-green-500",
           icon: CheckCircle,
-          alertNote: "Standard alert timing active"
+          alertNote: "Standard alert timing active",
         };
       case "moderate":
         return {
@@ -254,7 +279,7 @@ export default function Index() {
           textColor: "text-orange-800",
           badgeColor: "bg-orange-500",
           icon: AlertTriangle,
-          alertNote: "Alerts trigger 25% faster in this mode"
+          alertNote: "Alerts trigger 25% faster in this mode",
         };
       case "high":
         return {
@@ -265,7 +290,7 @@ export default function Index() {
           textColor: "text-red-800",
           badgeColor: "bg-red-500",
           icon: AlertTriangle,
-          alertNote: "Alerts trigger 50% faster in this mode"
+          alertNote: "Alerts trigger 50% faster in this mode",
         };
     }
   };
@@ -287,7 +312,7 @@ export default function Index() {
     setTimeout(() => {
       setCurrentLocation({
         lat: 40.7128 + (Math.random() - 0.5) * 0.01,
-        lng: -74.0060 + (Math.random() - 0.5) * 0.01
+        lng: -74.006 + (Math.random() - 0.5) * 0.01,
       });
     }, 1000);
   };
@@ -313,13 +338,13 @@ export default function Index() {
           video: {
             facingMode: "environment",
             width: { ideal: 1280 },
-            height: { ideal: 720 }
+            height: { ideal: 720 },
           },
           audio: {
             echoCancellation: true,
             noiseSuppression: true,
-            sampleRate: 44100
-          }
+            sampleRate: 44100,
+          },
         });
         setRecordingStatus("Recording video and audio...");
       } catch (videoAudioError) {
@@ -330,8 +355,8 @@ export default function Index() {
             audio: {
               echoCancellation: true,
               noiseSuppression: true,
-              sampleRate: 44100
-            }
+              sampleRate: 44100,
+            },
           });
           setRecordingStatus("Recording audio only...");
         } catch (audioError) {
@@ -342,8 +367,8 @@ export default function Index() {
               video: {
                 facingMode: "environment",
                 width: { ideal: 1280 },
-                height: { ideal: 720 }
-              }
+                height: { ideal: 720 },
+              },
             });
             setRecordingStatus("Recording video only...");
           } catch (videoError) {
@@ -362,19 +387,21 @@ export default function Index() {
       // Set up MediaRecorder with fallback MIME types
       let recorder: MediaRecorder;
       const supportedTypes = [
-        'video/webm;codecs=vp9,opus',
-        'video/webm;codecs=vp8,opus',
-        'video/webm',
-        'audio/webm;codecs=opus',
-        'audio/webm',
-        'video/mp4',
-        'audio/mp4'
+        "video/webm;codecs=vp9,opus",
+        "video/webm;codecs=vp8,opus",
+        "video/webm",
+        "audio/webm;codecs=opus",
+        "audio/webm",
+        "video/mp4",
+        "audio/mp4",
       ];
 
-      const mimeType = supportedTypes.find(type => MediaRecorder.isTypeSupported(type)) || '';
+      const mimeType =
+        supportedTypes.find((type) => MediaRecorder.isTypeSupported(type)) ||
+        "";
 
       recorder = new MediaRecorder(stream, {
-        mimeType: mimeType
+        mimeType: mimeType,
       });
 
       const blobs: Blob[] = [];
@@ -396,22 +423,25 @@ export default function Index() {
 
       // Automatically stop recording after 25 seconds
       setTimeout(() => {
-        if (recorder.state === 'recording') {
+        if (recorder.state === "recording") {
           recorder.stop();
-          stream.getTracks().forEach(track => track.stop());
+          stream.getTracks().forEach((track) => track.stop());
           setMediaStream(null);
         }
       }, 25000);
-
     } catch (error) {
-      console.error('Failed to start recording:', error);
+      console.error("Failed to start recording:", error);
       setIsRecording(false);
 
       // Provide specific error messages
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      if (errorMessage.includes('Permission denied') || errorMessage.includes('denied')) {
+      const errorMessage =
+        error instanceof Error ? error.message : "Unknown error";
+      if (
+        errorMessage.includes("Permission denied") ||
+        errorMessage.includes("denied")
+      ) {
         setRecordingStatus("Permissions denied - sending location alert only");
-      } else if (errorMessage.includes('not supported')) {
+      } else if (errorMessage.includes("not supported")) {
         setRecordingStatus("Recording not supported - sending location alert");
       } else {
         setRecordingStatus("Recording failed - sending location alert");
@@ -425,7 +455,7 @@ export default function Index() {
   const sendEmergencyEvidence = async (blobs: Blob[]) => {
     try {
       // Combine all blobs into a single video file
-      const videoBlob = new Blob(blobs, { type: 'video/webm' });
+      const videoBlob = new Blob(blobs, { type: "video/webm" });
       const videoSize = (videoBlob.size / 1024 / 1024).toFixed(2); // Size in MB
 
       // Simulate sending to emergency contact
@@ -433,7 +463,7 @@ export default function Index() {
 
       // Simulate upload progress
       for (let i = 0; i <= 100; i += 20) {
-        await new Promise(resolve => setTimeout(resolve, 200));
+        await new Promise((resolve) => setTimeout(resolve, 200));
         setRecordingStatus(`Uploading evidence: ${i}%`);
       }
 
@@ -445,9 +475,8 @@ export default function Index() {
         setIsRecording(false);
         setRecordingStatus("");
       }, 3000);
-
     } catch (error) {
-      console.error('Failed to send evidence:', error);
+      console.error("Failed to send evidence:", error);
       setRecordingStatus("Upload failed - sending location alert");
       sendLocationAlert();
     }
@@ -460,7 +489,7 @@ export default function Index() {
       longitude: currentLocation.lng,
       timestamp: timestamp,
       accuracy: "±3m",
-      emergency: true
+      emergency: true,
     };
 
     setRecordingStatus(`Emergency alert sent with location data`);
@@ -476,57 +505,68 @@ export default function Index() {
   const checkPermissions = async () => {
     try {
       if (navigator.permissions) {
-        const cameraPermission = await navigator.permissions.query({ name: 'camera' as PermissionName });
-        const microphonePermission = await navigator.permissions.query({ name: 'microphone' as PermissionName });
+        const cameraPermission = await navigator.permissions.query({
+          name: "camera" as PermissionName,
+        });
+        const microphonePermission = await navigator.permissions.query({
+          name: "microphone" as PermissionName,
+        });
 
         setPermissionStatus({
-          camera: cameraPermission.state as 'granted' | 'denied',
-          microphone: microphonePermission.state as 'granted' | 'denied'
+          camera: cameraPermission.state as "granted" | "denied",
+          microphone: microphonePermission.state as "granted" | "denied",
         });
       }
     } catch (error) {
-      console.log('Permission API not supported, will check during recording');
+      console.log("Permission API not supported, will check during recording");
     }
   };
 
   // Request permissions proactively
   const requestPermissions = async () => {
-    setPermissionStatus({ camera: 'checking', microphone: 'checking' });
+    setPermissionStatus({ camera: "checking", microphone: "checking" });
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: true,
-        audio: true
+        audio: true,
       });
 
       // Permissions granted, stop the stream immediately
-      stream.getTracks().forEach(track => track.stop());
+      stream.getTracks().forEach((track) => track.stop());
 
-      setPermissionStatus({ camera: 'granted', microphone: 'granted' });
+      setPermissionStatus({ camera: "granted", microphone: "granted" });
 
-      setComingSoonMessage("Permissions granted! Emergency recording will work when needed.");
+      setComingSoonMessage(
+        "Permissions granted! Emergency recording will work when needed.",
+      );
       setShowComingSoon(true);
       setTimeout(() => setShowComingSoon(false), 3000);
-
     } catch (error) {
       // Check what failed
       try {
-        const videoStream = await navigator.mediaDevices.getUserMedia({ video: true });
-        videoStream.getTracks().forEach(track => track.stop());
-        setPermissionStatus(prev => ({ ...prev, camera: 'granted' }));
+        const videoStream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+        });
+        videoStream.getTracks().forEach((track) => track.stop());
+        setPermissionStatus((prev) => ({ ...prev, camera: "granted" }));
       } catch {
-        setPermissionStatus(prev => ({ ...prev, camera: 'denied' }));
+        setPermissionStatus((prev) => ({ ...prev, camera: "denied" }));
       }
 
       try {
-        const audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioStream.getTracks().forEach(track => track.stop());
-        setPermissionStatus(prev => ({ ...prev, microphone: 'granted' }));
+        const audioStream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+        });
+        audioStream.getTracks().forEach((track) => track.stop());
+        setPermissionStatus((prev) => ({ ...prev, microphone: "granted" }));
       } catch {
-        setPermissionStatus(prev => ({ ...prev, microphone: 'denied' }));
+        setPermissionStatus((prev) => ({ ...prev, microphone: "denied" }));
       }
 
-      setComingSoonMessage("Some permissions denied. Emergency mode will still work with available features.");
+      setComingSoonMessage(
+        "Some permissions denied. Emergency mode will still work with available features.",
+      );
       setShowComingSoon(true);
       setTimeout(() => setShowComingSoon(false), 4000);
     }
@@ -541,7 +581,7 @@ export default function Index() {
   useEffect(() => {
     if (passiveTriggerActive && passiveTriggerCountdown > 0) {
       const timer = setTimeout(() => {
-        setPassiveTriggerCountdown(prev => {
+        setPassiveTriggerCountdown((prev) => {
           if (prev <= 1) {
             setShowPassiveAlert(true);
             return 0;
@@ -564,11 +604,26 @@ export default function Index() {
   }, [showPassiveAlert]);
 
   const calculatorButtons = [
-    "C", "+/-", "%", "÷",
-    "7", "8", "9", "×",
-    "4", "5", "6", "-",
-    "1", "2", "3", "+",
-    "0", ".", "=", "#"
+    "C",
+    "+/-",
+    "%",
+    "÷",
+    "7",
+    "8",
+    "9",
+    "×",
+    "4",
+    "5",
+    "6",
+    "-",
+    "1",
+    "2",
+    "3",
+    "+",
+    "0",
+    ".",
+    "=",
+    "#",
   ];
 
   // Silent emergency activation function
@@ -610,8 +665,11 @@ export default function Index() {
                 <p className="text-sm text-blue-600">Stay Safe</p>
               </div>
             </div>
-            
-            <Badge variant="outline" className="bg-green-50 text-green-600 border-green-200">
+
+            <Badge
+              variant="outline"
+              className="bg-green-50 text-green-600 border-green-200"
+            >
               <div className="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></div>
               Protected
             </Badge>
@@ -626,7 +684,8 @@ export default function Index() {
             <div className="flex items-center justify-center gap-2 text-orange-800">
               <AlertTriangle className="w-4 h-4" />
               <span className="text-sm font-medium">
-                Safety trigger activates in {passiveTriggerCountdown}s - tap calculator to continue
+                Safety trigger activates in {passiveTriggerCountdown}s - tap
+                calculator to continue
               </span>
             </div>
           </div>
@@ -641,9 +700,12 @@ export default function Index() {
               <div className="w-16 h-16 mx-auto bg-red-100 rounded-full flex items-center justify-center animate-pulse">
                 <AlertTriangle className="w-8 h-8 text-red-600" />
               </div>
-              <h3 className="text-xl font-bold text-red-800">Safety Protocol Activating</h3>
+              <h3 className="text-xl font-bold text-red-800">
+                Safety Protocol Activating
+              </h3>
               <p className="text-slate-700">
-                No interaction detected. Emergency protocols will activate automatically:
+                No interaction detected. Emergency protocols will activate
+                automatically:
               </p>
               <div className="text-left space-y-2 text-sm text-slate-600">
                 <div className="flex items-center gap-2">
@@ -675,28 +737,47 @@ export default function Index() {
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
-        <Tabs value={activeTab} onValueChange={(value) => {
-          resetPassiveTrigger();
-          setActiveTab(value);
-        }} className="w-full">
+        <Tabs
+          value={activeTab}
+          onValueChange={(value) => {
+            resetPassiveTrigger();
+            setActiveTab(value);
+          }}
+          className="w-full"
+        >
           <TabsList className="grid w-full grid-cols-5 mb-8 bg-white/80 backdrop-blur border border-blue-200/50 rounded-modern-lg p-2 shadow-soft">
-            <TabsTrigger value="home" className="flex items-center gap-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white rounded-modern">
+            <TabsTrigger
+              value="home"
+              className="flex items-center gap-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white rounded-modern"
+            >
               <Home className="w-4 h-4" />
               <span className="hidden sm:inline">Home</span>
             </TabsTrigger>
-            <TabsTrigger value="panic" className="flex items-center gap-2 data-[state=active]:bg-red-600 data-[state=active]:text-white rounded-modern">
+            <TabsTrigger
+              value="panic"
+              className="flex items-center gap-2 data-[state=active]:bg-red-600 data-[state=active]:text-white rounded-modern"
+            >
               <Bell className="w-4 h-4" />
               <span className="hidden sm:inline">Panic</span>
             </TabsTrigger>
-            <TabsTrigger value="location" className="flex items-center gap-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white rounded-modern">
+            <TabsTrigger
+              value="location"
+              className="flex items-center gap-2 data-[state=active]:bg-blue-600 data-[state=active]:text-white rounded-modern"
+            >
               <MapPin className="w-4 h-4" />
               <span className="hidden sm:inline">Location</span>
             </TabsTrigger>
-            <TabsTrigger value="contacts" className="flex items-center gap-2 data-[state=active]:bg-green-600 data-[state=active]:text-white rounded-modern">
+            <TabsTrigger
+              value="contacts"
+              className="flex items-center gap-2 data-[state=active]:bg-green-600 data-[state=active]:text-white rounded-modern"
+            >
               <Users className="w-4 h-4" />
               <span className="hidden sm:inline">Contacts</span>
             </TabsTrigger>
-            <TabsTrigger value="safecab" className="flex items-center gap-2 data-[state=active]:bg-amber-600 data-[state=active]:text-white rounded-modern">
+            <TabsTrigger
+              value="safecab"
+              className="flex items-center gap-2 data-[state=active]:bg-amber-600 data-[state=active]:text-white rounded-modern"
+            >
               <Car className="w-4 h-4" />
               <span className="hidden sm:inline">SafeCab</span>
             </TabsTrigger>
@@ -705,34 +786,54 @@ export default function Index() {
           {/* Home Tab */}
           <TabsContent value="home" className="space-y-8">
             {/* Risk Level Indicator */}
-            <Card className={`${getRiskConfig(riskLevel).bgColor} ${getRiskConfig(riskLevel).borderColor} border-2 rounded-modern-lg shadow-soft-lg`}>
+            <Card
+              className={`${getRiskConfig(riskLevel).bgColor} ${getRiskConfig(riskLevel).borderColor} border-2 rounded-modern-lg shadow-soft-lg`}
+            >
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className={`w-12 h-12 ${getRiskConfig(riskLevel).badgeColor} rounded-full flex items-center justify-center shadow-soft`}>
-                      {riskLevel === "low" && <CheckCircle className="w-6 h-6 text-white" />}
-                      {riskLevel === "moderate" && <AlertTriangle className="w-6 h-6 text-white" />}
-                      {riskLevel === "high" && <AlertTriangle className="w-6 h-6 text-white" />}
+                    <div
+                      className={`w-12 h-12 ${getRiskConfig(riskLevel).badgeColor} rounded-full flex items-center justify-center shadow-soft`}
+                    >
+                      {riskLevel === "low" && (
+                        <CheckCircle className="w-6 h-6 text-white" />
+                      )}
+                      {riskLevel === "moderate" && (
+                        <AlertTriangle className="w-6 h-6 text-white" />
+                      )}
+                      {riskLevel === "high" && (
+                        <AlertTriangle className="w-6 h-6 text-white" />
+                      )}
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className={`text-lg font-bold ${getRiskConfig(riskLevel).textColor}`}>
+                        <h3
+                          className={`text-lg font-bold ${getRiskConfig(riskLevel).textColor}`}
+                        >
                           {getRiskConfig(riskLevel).label}
                         </h3>
-                        <Badge className={`${getRiskConfig(riskLevel).badgeColor} text-white border-0 text-xs`}>
+                        <Badge
+                          className={`${getRiskConfig(riskLevel).badgeColor} text-white border-0 text-xs`}
+                        >
                           {riskLevel.toUpperCase()}
                         </Badge>
                       </div>
-                      <p className={`text-sm ${getRiskConfig(riskLevel).textColor} opacity-80`}>
+                      <p
+                        className={`text-sm ${getRiskConfig(riskLevel).textColor} opacity-80`}
+                      >
                         {getRiskConfig(riskLevel).description}
                       </p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className={`text-xs ${getRiskConfig(riskLevel).textColor} opacity-70 mb-1`}>
+                    <div
+                      className={`text-xs ${getRiskConfig(riskLevel).textColor} opacity-70 mb-1`}
+                    >
                       Risk Assessment
                     </div>
-                    <div className={`text-xs ${getRiskConfig(riskLevel).textColor} font-medium`}>
+                    <div
+                      className={`text-xs ${getRiskConfig(riskLevel).textColor} font-medium`}
+                    >
                       {getRiskConfig(riskLevel).alertNote}
                     </div>
                   </div>
@@ -742,10 +843,13 @@ export default function Index() {
                   <div className="mt-3 pt-3 border-t border-red-200">
                     <div className="flex items-center gap-2 text-red-700">
                       <Bell className="w-4 h-4" />
-                      <span className="text-sm font-medium">Enhanced safety protocols active</span>
+                      <span className="text-sm font-medium">
+                        Enhanced safety protocols active
+                      </span>
                     </div>
                     <div className="text-xs text-red-600 mt-1">
-                      Passive trigger reduced to 10 seconds • Guardian alerts more sensitive
+                      Passive trigger reduced to 10 seconds • Guardian alerts
+                      more sensitive
                     </div>
                   </div>
                 )}
@@ -754,7 +858,9 @@ export default function Index() {
                   <div className="mt-3 pt-3 border-t border-orange-200">
                     <div className="flex items-center gap-2 text-orange-700">
                       <Shield className="w-4 h-4" />
-                      <span className="text-sm font-medium">Increased vigilance recommended</span>
+                      <span className="text-sm font-medium">
+                        Increased vigilance recommended
+                      </span>
                     </div>
                   </div>
                 )}
@@ -772,7 +878,10 @@ export default function Index() {
             <div className="grid lg:grid-cols-2 gap-8 items-center">
               <div className="space-y-6">
                 <div className="space-y-4">
-                  <Badge variant="outline" className="bg-blue-50 text-blue-600 border-blue-200">
+                  <Badge
+                    variant="outline"
+                    className="bg-blue-50 text-blue-600 border-blue-200"
+                  >
                     <Shield className="w-4 h-4 mr-2" />
                     Stay Safe & Secure
                   </Badge>
@@ -780,11 +889,12 @@ export default function Index() {
                     Personal Safety at Your Fingertips
                   </h2>
                   <p className="text-lg text-slate-600">
-                    The disguised personal safety app that provides emergency protection 
-                    wherever you are. Perfect for travel, walking alone, workplace, or home safety.
+                    The disguised personal safety app that provides emergency
+                    protection wherever you are. Perfect for travel, walking
+                    alone, workplace, or home safety.
                   </p>
                 </div>
-                
+
                 <div className="grid grid-cols-2 gap-4">
                   <Button
                     onClick={() => {
@@ -857,10 +967,10 @@ export default function Index() {
                         className="text-xs text-slate-500 hover:text-blue-600"
                       >
                         <Eye className="w-4 h-4 mr-1" />
-                        {showCalculator ? 'Show Safety' : 'Show Calculator'}
+                        {showCalculator ? "Show Safety" : "Show Calculator"}
                       </Button>
                     </div>
-                    
+
                     {showCalculator ? (
                       <div className="space-y-4">
                         <div className="bg-slate-900 text-white p-4 rounded-modern text-right text-2xl font-mono shadow-soft">
@@ -870,13 +980,26 @@ export default function Index() {
                           {calculatorButtons.map((btn, idx) => (
                             <Button
                               key={idx}
-                              variant={["C", "+/-", "%", "÷", "×", "-", "+", "="].includes(btn) ? "default" : "outline"}
+                              variant={
+                                [
+                                  "C",
+                                  "+/-",
+                                  "%",
+                                  "÷",
+                                  "×",
+                                  "-",
+                                  "+",
+                                  "=",
+                                ].includes(btn)
+                                  ? "default"
+                                  : "outline"
+                              }
                               className={`h-12 rounded-modern shadow-soft hover:shadow-soft-md transition-all duration-200 hover:scale-105 active:scale-95 ${
-                                ["÷", "×", "-", "+", "="].includes(btn) 
-                                  ? "bg-blue-600 hover:bg-blue-700 text-white" 
+                                ["÷", "×", "-", "+", "="].includes(btn)
+                                  ? "bg-blue-600 hover:bg-blue-700 text-white"
                                   : ["C", "+/-", "%"].includes(btn)
-                                  ? "bg-blue-100 hover:bg-blue-200 text-blue-800"
-                                  : "bg-white hover:bg-blue-50 text-slate-700 border-blue-200"
+                                    ? "bg-blue-100 hover:bg-blue-200 text-blue-800"
+                                    : "bg-white hover:bg-blue-50 text-slate-700 border-blue-200"
                               } ${btn === "0" ? "col-span-2" : ""}`}
                               onClick={() => handleCalculatorClick(btn)}
                             >
@@ -888,21 +1011,21 @@ export default function Index() {
                     ) : (
                       <div className="space-y-4">
                         <div className="grid grid-cols-2 gap-3">
-                          <Button 
+                          <Button
                             className="h-16 bg-red-500 hover:bg-red-600 text-white flex-col gap-1 rounded-modern"
                             onClick={() => setActiveTab("panic")}
                           >
                             <Bell className="w-6 h-6" />
                             <span className="text-xs">Panic Alert</span>
                           </Button>
-                          <Button 
+                          <Button
                             className="h-16 bg-blue-600 hover:bg-blue-700 text-white flex-col gap-1 rounded-modern"
                             onClick={() => setActiveTab("location")}
                           >
                             <MapPin className="w-6 h-6" />
                             <span className="text-xs">GPS Track</span>
                           </Button>
-                          <Button 
+                          <Button
                             className="h-16 bg-green-500 hover:bg-green-600 text-white flex-col gap-1 rounded-modern"
                             onClick={() => setActiveTab("safecab")}
                           >
@@ -939,9 +1062,12 @@ export default function Index() {
                 <div className="w-20 h-20 mx-auto bg-red-100 rounded-full flex items-center justify-center">
                   <Bell className="w-10 h-10 text-red-600" />
                 </div>
-                <h2 className="text-3xl font-bold text-slate-800">Emergency Panic Mode</h2>
+                <h2 className="text-3xl font-bold text-slate-800">
+                  Emergency Panic Mode
+                </h2>
                 <p className="text-slate-600">
-                  Use this in emergency situations to instantly alert your guardians and authorities.
+                  Use this in emergency situations to instantly alert your
+                  guardians and authorities.
                 </p>
               </div>
 
@@ -949,13 +1075,17 @@ export default function Index() {
                 <Card className="bg-green-50 border border-green-200 rounded-modern-lg">
                   <CardContent className="p-8 text-center space-y-4">
                     <CheckCircle className="w-16 h-16 mx-auto text-green-600" />
-                    <h3 className="text-2xl font-bold text-green-800">Alert Sent Successfully!</h3>
+                    <h3 className="text-2xl font-bold text-green-800">
+                      Alert Sent Successfully!
+                    </h3>
                     <p className="text-green-700">
-                      Emergency notification sent to your trusted contacts and local authorities.
-                      Help is on the way. Stay calm and stay safe.
+                      Emergency notification sent to your trusted contacts and
+                      local authorities. Help is on the way. Stay calm and stay
+                      safe.
                     </p>
                     <div className="text-sm text-green-600">
-                      ���� Emergency services notified • GPS location shared • Guardians alerted
+                      ���� Emergency services notified • GPS location shared •
+                      Guardians alerted
                     </div>
                   </CardContent>
                 </Card>
@@ -971,7 +1101,9 @@ export default function Index() {
                       </div>
                       <div className="text-left">
                         <div>PANIC ALERT</div>
-                        <div className="text-lg font-normal opacity-90">Tap for immediate help</div>
+                        <div className="text-lg font-normal opacity-90">
+                          Tap for immediate help
+                        </div>
                       </div>
                     </div>
                   </Button>
@@ -1004,19 +1136,27 @@ export default function Index() {
                       <div className="text-sm text-blue-700 space-y-1">
                         <div className="flex items-center gap-2">
                           <CheckCircle className="w-3 h-3" />
-                          <span>Automatically starts camera and microphone recording</span>
+                          <span>
+                            Automatically starts camera and microphone recording
+                          </span>
                         </div>
                         <div className="flex items-center gap-2">
                           <CheckCircle className="w-3 h-3" />
-                          <span>Records 20-30 seconds of video and audio evidence</span>
+                          <span>
+                            Records 20-30 seconds of video and audio evidence
+                          </span>
                         </div>
                         <div className="flex items-center gap-2">
                           <CheckCircle className="w-3 h-3" />
-                          <span>Sends evidence + GPS location to emergency contacts</span>
+                          <span>
+                            Sends evidence + GPS location to emergency contacts
+                          </span>
                         </div>
                         <div className="flex items-center gap-2">
                           <CheckCircle className="w-3 h-3" />
-                          <span>Works silently in background during emergency</span>
+                          <span>
+                            Works silently in background during emergency
+                          </span>
                         </div>
                       </div>
                     </CardContent>
@@ -1030,7 +1170,9 @@ export default function Index() {
           <TabsContent value="location" className="space-y-6">
             <div className="max-w-4xl mx-auto">
               <div className="text-center mb-8">
-                <h2 className="text-3xl font-bold text-slate-800 mb-4">Live Location Sharing</h2>
+                <h2 className="text-3xl font-bold text-slate-800 mb-4">
+                  Live Location Sharing
+                </h2>
                 <p className="text-slate-600">
                   Keep your guardians informed with real-time location sharing
                 </p>
@@ -1062,23 +1204,36 @@ export default function Index() {
                         <div className="bg-green-50 border border-green-200 rounded-modern p-4">
                           <div className="flex items-center gap-2 text-green-700">
                             <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                            <span className="text-sm font-medium">Location sharing active</span>
+                            <span className="text-sm font-medium">
+                              Location sharing active
+                            </span>
                           </div>
                         </div>
 
                         <div className="space-y-3">
-                          <h3 className="font-semibold text-slate-800">Connected Guardians</h3>
+                          <h3 className="font-semibold text-slate-800">
+                            Connected Guardians
+                          </h3>
                           {[
                             { name: "Mom", status: "online" },
                             { name: "Emergency Contact", status: "online" },
-                            { name: "Close Friend", status: "offline" }
+                            { name: "Close Friend", status: "offline" },
                           ].map((guardian, idx) => (
-                            <div key={idx} className="flex items-center justify-between p-2 bg-slate-50 rounded-modern">
+                            <div
+                              key={idx}
+                              className="flex items-center justify-between p-2 bg-slate-50 rounded-modern"
+                            >
                               <div className="flex items-center gap-2">
-                                <div className={`w-2 h-2 rounded-full ${guardian.status === 'online' ? 'bg-green-500' : 'bg-gray-400'}`}></div>
-                                <span className="font-medium">{guardian.name}</span>
+                                <div
+                                  className={`w-2 h-2 rounded-full ${guardian.status === "online" ? "bg-green-500" : "bg-gray-400"}`}
+                                ></div>
+                                <span className="font-medium">
+                                  {guardian.name}
+                                </span>
                               </div>
-                              <span className="text-xs text-slate-500">{guardian.status}</span>
+                              <span className="text-xs text-slate-500">
+                                {guardian.status}
+                              </span>
                             </div>
                           ))}
                         </div>
@@ -1101,9 +1256,12 @@ export default function Index() {
                               </div>
                             </div>
                             <div>
-                              <h3 className="text-lg font-semibold text-blue-800">Live Location Active</h3>
+                              <h3 className="text-lg font-semibold text-blue-800">
+                                Live Location Active
+                              </h3>
                               <p className="text-sm text-blue-600">
-                                {currentLocation.lat.toFixed(6)}, {currentLocation.lng.toFixed(6)}
+                                {currentLocation.lat.toFixed(6)},{" "}
+                                {currentLocation.lng.toFixed(6)}
                               </p>
                             </div>
                           </div>
@@ -1112,7 +1270,9 @@ export default function Index() {
                         <div className="absolute inset-0 flex items-center justify-center">
                           <div className="text-center">
                             <MapPin className="w-16 h-16 mx-auto text-slate-400 mb-4" />
-                            <h3 className="text-lg font-semibold text-slate-600">Enable Location Sharing</h3>
+                            <h3 className="text-lg font-semibold text-slate-600">
+                              Enable Location Sharing
+                            </h3>
                           </div>
                         </div>
                       )}
@@ -1127,8 +1287,12 @@ export default function Index() {
           <TabsContent value="contacts" className="space-y-6">
             <div className="max-w-4xl mx-auto">
               <div className="text-center mb-8">
-                <h2 className="text-3xl font-bold text-slate-800 mb-4">Emergency Contacts</h2>
-                <p className="text-slate-600">One-tap access to your most important contacts</p>
+                <h2 className="text-3xl font-bold text-slate-800 mb-4">
+                  Emergency Contacts
+                </h2>
+                <p className="text-slate-600">
+                  One-tap access to your most important contacts
+                </p>
               </div>
 
               <div className="grid md:grid-cols-3 gap-6">
@@ -1139,7 +1303,7 @@ export default function Index() {
                     description: "Primary emergency contact",
                     icon: Users,
                     color: "bg-blue-600 hover:bg-blue-700",
-                    bgColor: "bg-blue-50"
+                    bgColor: "bg-blue-50",
                   },
                   {
                     label: "Police",
@@ -1147,7 +1311,7 @@ export default function Index() {
                     description: "Emergency services",
                     icon: Shield,
                     color: "bg-red-600 hover:bg-red-700",
-                    bgColor: "bg-red-50"
+                    bgColor: "bg-red-50",
                   },
                   {
                     label: "Help Center",
@@ -1155,22 +1319,35 @@ export default function Index() {
                     description: "24/7 support hotline",
                     icon: Heart,
                     color: "bg-green-600 hover:bg-green-700",
-                    bgColor: "bg-green-50"
-                  }
+                    bgColor: "bg-green-50",
+                  },
                 ].map((contact, idx) => (
-                  <Card key={idx} className={`${contact.bgColor} border border-gray-200 rounded-modern-lg shadow-soft-md`}>
+                  <Card
+                    key={idx}
+                    className={`${contact.bgColor} border border-gray-200 rounded-modern-lg shadow-soft-md`}
+                  >
                     <CardContent className="p-6 text-center space-y-4">
-                      <div className={`w-16 h-16 mx-auto ${contact.bgColor} rounded-modern-lg flex items-center justify-center`}>
+                      <div
+                        className={`w-16 h-16 mx-auto ${contact.bgColor} rounded-modern-lg flex items-center justify-center`}
+                      >
                         <contact.icon className="w-8 h-8 text-current" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-bold text-slate-800">{contact.label}</h3>
-                        <p className="text-sm text-slate-600">{contact.description}</p>
-                        <div className="text-lg font-mono text-slate-700 mt-2">{contact.number}</div>
+                        <h3 className="text-xl font-bold text-slate-800">
+                          {contact.label}
+                        </h3>
+                        <p className="text-sm text-slate-600">
+                          {contact.description}
+                        </p>
+                        <div className="text-lg font-mono text-slate-700 mt-2">
+                          {contact.number}
+                        </div>
                       </div>
                       <Button
                         className={`w-full h-12 ${contact.color} text-white rounded-modern`}
-                        onClick={() => handleQuickDial(contact.label, contact.number)}
+                        onClick={() =>
+                          handleQuickDial(contact.label, contact.number)
+                        }
                         disabled={isDialing}
                       >
                         {isDialing && currentCall === contact.label ? (
@@ -1196,8 +1373,12 @@ export default function Index() {
                     <div className="flex items-center gap-3">
                       <Phone className="w-8 h-8 text-blue-600 animate-pulse" />
                       <div>
-                        <div className="font-semibold text-blue-800">Calling {currentCall}...</div>
-                        <div className="text-sm text-blue-600">Connecting to emergency contact</div>
+                        <div className="font-semibold text-blue-800">
+                          Calling {currentCall}...
+                        </div>
+                        <div className="text-sm text-blue-600">
+                          Connecting to emergency contact
+                        </div>
                       </div>
                       <Button
                         variant="outline"
@@ -1216,9 +1397,12 @@ export default function Index() {
 
               {/* Permissions Management Section */}
               <div className="mt-12">
-                <h3 className="text-2xl font-bold text-slate-800 mb-4 text-center">App Permissions</h3>
+                <h3 className="text-2xl font-bold text-slate-800 mb-4 text-center">
+                  App Permissions
+                </h3>
                 <p className="text-slate-600 text-center mb-6">
-                  Grant permissions for enhanced emergency recording capabilities
+                  Grant permissions for enhanced emergency recording
+                  capabilities
                 </p>
 
                 <Card className="max-w-2xl mx-auto rounded-modern-lg shadow-soft-lg border border-blue-200/50">
@@ -1228,22 +1412,32 @@ export default function Index() {
                         <div className="flex items-center gap-3">
                           <Camera className="w-5 h-5 text-slate-600" />
                           <div>
-                            <div className="font-medium text-slate-800">Camera</div>
-                            <div className="text-xs text-slate-500">Emergency video recording</div>
+                            <div className="font-medium text-slate-800">
+                              Camera
+                            </div>
+                            <div className="text-xs text-slate-500">
+                              Emergency video recording
+                            </div>
                           </div>
                         </div>
-                        <div className={`px-2 py-1 rounded-full text-xs font-medium ${
-                          permissionStatus.camera === 'granted'
-                            ? 'bg-green-100 text-green-700'
-                            : permissionStatus.camera === 'denied'
-                            ? 'bg-red-100 text-red-700'
-                            : permissionStatus.camera === 'checking'
-                            ? 'bg-blue-100 text-blue-700'
-                            : 'bg-gray-100 text-gray-700'
-                        }`}>
-                          {permissionStatus.camera === 'granted' ? '✓ Granted' :
-                           permissionStatus.camera === 'denied' ? '✗ Denied' :
-                           permissionStatus.camera === 'checking' ? '⋯ Checking' : '? Unknown'}
+                        <div
+                          className={`px-2 py-1 rounded-full text-xs font-medium ${
+                            permissionStatus.camera === "granted"
+                              ? "bg-green-100 text-green-700"
+                              : permissionStatus.camera === "denied"
+                                ? "bg-red-100 text-red-700"
+                                : permissionStatus.camera === "checking"
+                                  ? "bg-blue-100 text-blue-700"
+                                  : "bg-gray-100 text-gray-700"
+                          }`}
+                        >
+                          {permissionStatus.camera === "granted"
+                            ? "✓ Granted"
+                            : permissionStatus.camera === "denied"
+                              ? "✗ Denied"
+                              : permissionStatus.camera === "checking"
+                                ? "⋯ Checking"
+                                : "? Unknown"}
                         </div>
                       </div>
 
@@ -1251,22 +1445,32 @@ export default function Index() {
                         <div className="flex items-center gap-3">
                           <div className="w-5 h-5 text-slate-600">🎤</div>
                           <div>
-                            <div className="font-medium text-slate-800">Microphone</div>
-                            <div className="text-xs text-slate-500">Emergency audio recording</div>
+                            <div className="font-medium text-slate-800">
+                              Microphone
+                            </div>
+                            <div className="text-xs text-slate-500">
+                              Emergency audio recording
+                            </div>
                           </div>
                         </div>
-                        <div className={`px-2 py-1 rounded-full text-xs font-medium ${
-                          permissionStatus.microphone === 'granted'
-                            ? 'bg-green-100 text-green-700'
-                            : permissionStatus.microphone === 'denied'
-                            ? 'bg-red-100 text-red-700'
-                            : permissionStatus.microphone === 'checking'
-                            ? 'bg-blue-100 text-blue-700'
-                            : 'bg-gray-100 text-gray-700'
-                        }`}>
-                          {permissionStatus.microphone === 'granted' ? '✓ Granted' :
-                           permissionStatus.microphone === 'denied' ? '✗ Denied' :
-                           permissionStatus.microphone === 'checking' ? '⋯ Checking' : '? Unknown'}
+                        <div
+                          className={`px-2 py-1 rounded-full text-xs font-medium ${
+                            permissionStatus.microphone === "granted"
+                              ? "bg-green-100 text-green-700"
+                              : permissionStatus.microphone === "denied"
+                                ? "bg-red-100 text-red-700"
+                                : permissionStatus.microphone === "checking"
+                                  ? "bg-blue-100 text-blue-700"
+                                  : "bg-gray-100 text-gray-700"
+                          }`}
+                        >
+                          {permissionStatus.microphone === "granted"
+                            ? "✓ Granted"
+                            : permissionStatus.microphone === "denied"
+                              ? "✗ Denied"
+                              : permissionStatus.microphone === "checking"
+                                ? "⋯ Checking"
+                                : "? Unknown"}
                         </div>
                       </div>
                     </div>
@@ -1274,17 +1478,22 @@ export default function Index() {
                     <div className="text-center space-y-3">
                       <Button
                         onClick={requestPermissions}
-                        disabled={permissionStatus.camera === 'checking' || permissionStatus.microphone === 'checking'}
+                        disabled={
+                          permissionStatus.camera === "checking" ||
+                          permissionStatus.microphone === "checking"
+                        }
                         className="bg-blue-600 hover:bg-blue-700 text-white rounded-modern"
                       >
-                        {permissionStatus.camera === 'checking' || permissionStatus.microphone === 'checking'
-                          ? 'Checking Permissions...'
-                          : 'Grant Camera & Microphone Access'}
+                        {permissionStatus.camera === "checking" ||
+                        permissionStatus.microphone === "checking"
+                          ? "Checking Permissions..."
+                          : "Grant Camera & Microphone Access"}
                       </Button>
 
                       <div className="text-xs text-slate-500">
-                        These permissions allow emergency recording when panic mode is activated.
-                        If denied, location-only alerts will still work.
+                        These permissions allow emergency recording when panic
+                        mode is activated. If denied, location-only alerts will
+                        still work.
                       </div>
                     </div>
                   </CardContent>
@@ -1297,8 +1506,12 @@ export default function Index() {
           <TabsContent value="safecab" className="space-y-6">
             <div className="max-w-2xl mx-auto">
               <div className="text-center mb-8">
-                <h2 className="text-3xl font-bold text-slate-800 mb-4">SafeCab Booking</h2>
-                <p className="text-slate-600">Book verified safe transportation with automatic tracking</p>
+                <h2 className="text-3xl font-bold text-slate-800 mb-4">
+                  SafeCab Booking
+                </h2>
+                <p className="text-slate-600">
+                  Book verified safe transportation with automatic tracking
+                </p>
               </div>
 
               <Card className="rounded-modern-lg shadow-soft-lg border border-blue-200/50">
@@ -1317,7 +1530,7 @@ export default function Index() {
                         />
                       </div>
                     </div>
-                    
+
                     <div className="space-y-2">
                       <Label htmlFor="dropoff">Drop-off Location</Label>
                       <div className="relative">
@@ -1335,8 +1548,12 @@ export default function Index() {
 
                   <div className="bg-blue-50 p-4 rounded-modern-lg space-y-3 border border-blue-200/50">
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-slate-600">Estimated Fare</span>
-                      <span className="text-lg font-bold text-blue-600">{estimatedFare}</span>
+                      <span className="text-sm text-slate-600">
+                        Estimated Fare
+                      </span>
+                      <span className="text-lg font-bold text-blue-600">
+                        {estimatedFare}
+                      </span>
                     </div>
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-slate-600">Estimated Time</span>
@@ -1345,11 +1562,17 @@ export default function Index() {
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-slate-600">Safety Features</span>
                       <div className="flex gap-1">
-                        <Badge variant="outline" className="text-xs bg-green-50 text-green-600 border-green-200 rounded-modern">
+                        <Badge
+                          variant="outline"
+                          className="text-xs bg-green-50 text-green-600 border-green-200 rounded-modern"
+                        >
                           <Shield className="w-3 h-3 mr-1" />
                           Tracked
                         </Badge>
-                        <Badge variant="outline" className="text-xs bg-blue-50 text-blue-600 border-blue-200 rounded-modern">
+                        <Badge
+                          variant="outline"
+                          className="text-xs bg-blue-50 text-blue-600 border-blue-200 rounded-modern"
+                        >
                           <Bell className="w-3 h-3 mr-1" />
                           Alerts
                         </Badge>
@@ -1358,20 +1581,28 @@ export default function Index() {
                   </div>
 
                   <div className="space-y-3">
-                    <Button 
+                    <Button
                       className="w-full bg-blue-600 hover:bg-blue-700 text-white h-12 rounded-modern shadow-soft-md"
                       disabled={!pickup || !dropoff}
                     >
                       <Car className="w-4 h-4 mr-2" />
                       Book SafeCab
                     </Button>
-                    
+
                     <div className="grid grid-cols-2 gap-3">
-                      <Button variant="outline" size="sm" className="rounded-modern border-blue-200 text-blue-600 hover:bg-blue-50">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="rounded-modern border-blue-200 text-blue-600 hover:bg-blue-50"
+                      >
                         <Phone className="w-4 h-4 mr-1" />
                         Call Driver
                       </Button>
-                      <Button variant="outline" size="sm" className="rounded-modern border-blue-200 text-blue-600 hover:bg-blue-50">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="rounded-modern border-blue-200 text-blue-600 hover:bg-blue-50"
+                      >
                         <Users className="w-4 h-4 mr-1" />
                         Share Trip
                       </Button>
@@ -1379,7 +1610,8 @@ export default function Index() {
                   </div>
 
                   <div className="text-xs text-slate-500 text-center">
-                    🛡️ All SafeCab rides include automatic GPS tracking and guardian alerts
+                    🛡️ All SafeCab rides include automatic GPS tracking and
+                    guardian alerts
                   </div>
                 </CardContent>
               </Card>
@@ -1399,7 +1631,8 @@ export default function Index() {
               <h3 className="text-xl font-bold text-slate-800">Coming Soon!</h3>
               <p className="text-slate-600">{comingSoonMessage}</p>
               <p className="text-sm text-slate-500">
-                We're working hard to bring you this feature. Stay tuned for updates!
+                We're working hard to bring you this feature. Stay tuned for
+                updates!
               </p>
               <Button
                 onClick={() => setShowComingSoon(false)}
@@ -1439,8 +1672,9 @@ export default function Index() {
 
               <div className="bg-amber-50 border border-amber-200 rounded-modern p-4">
                 <div className="text-sm text-amber-800">
-                  <strong>How it works:</strong> If you don't check in when the timer expires,
-                  an emergency alert will be sent to your guardians automatically.
+                  <strong>How it works:</strong> If you don't check in when the
+                  timer expires, an emergency alert will be sent to your
+                  guardians automatically.
                 </div>
               </div>
             </div>
@@ -1478,8 +1712,12 @@ export default function Index() {
                   <Phone className="w-5 h-5 text-white animate-pulse" />
                 </div>
                 <div>
-                  <div className="font-semibold text-red-800">Emergency Call Active</div>
-                  <div className="text-sm text-red-600">Connecting to 911...</div>
+                  <div className="font-semibold text-red-800">
+                    Emergency Call Active
+                  </div>
+                  <div className="text-sm text-red-600">
+                    Connecting to 911...
+                  </div>
                 </div>
               </div>
             </CardContent>
@@ -1498,8 +1736,12 @@ export default function Index() {
                     <Timer className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <div className="font-semibold text-amber-800">Safety Timer Active</div>
-                    <div className="text-sm text-amber-600">Emergency alert in {formatTime(timeRemaining)}</div>
+                    <div className="font-semibold text-amber-800">
+                      Safety Timer Active
+                    </div>
+                    <div className="text-sm text-amber-600">
+                      Emergency alert in {formatTime(timeRemaining)}
+                    </div>
                   </div>
                 </div>
                 <Button
@@ -1533,7 +1775,9 @@ export default function Index() {
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <div className="font-semibold text-red-800">Emergency Recording Active</div>
+                    <div className="font-semibold text-red-800">
+                      Emergency Recording Active
+                    </div>
                     <div className="flex items-center gap-1">
                       <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
                       <span className="text-xs text-red-600">LIVE</span>
