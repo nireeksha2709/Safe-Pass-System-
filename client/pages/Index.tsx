@@ -472,6 +472,71 @@ export default function Index() {
     }, 3000);
   };
 
+  // Check current permissions status
+  const checkPermissions = async () => {
+    try {
+      if (navigator.permissions) {
+        const cameraPermission = await navigator.permissions.query({ name: 'camera' as PermissionName });
+        const microphonePermission = await navigator.permissions.query({ name: 'microphone' as PermissionName });
+
+        setPermissionStatus({
+          camera: cameraPermission.state as 'granted' | 'denied',
+          microphone: microphonePermission.state as 'granted' | 'denied'
+        });
+      }
+    } catch (error) {
+      console.log('Permission API not supported, will check during recording');
+    }
+  };
+
+  // Request permissions proactively
+  const requestPermissions = async () => {
+    setPermissionStatus({ camera: 'checking', microphone: 'checking' });
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: true,
+        audio: true
+      });
+
+      // Permissions granted, stop the stream immediately
+      stream.getTracks().forEach(track => track.stop());
+
+      setPermissionStatus({ camera: 'granted', microphone: 'granted' });
+
+      setComingSoonMessage("Permissions granted! Emergency recording will work when needed.");
+      setShowComingSoon(true);
+      setTimeout(() => setShowComingSoon(false), 3000);
+
+    } catch (error) {
+      // Check what failed
+      try {
+        const videoStream = await navigator.mediaDevices.getUserMedia({ video: true });
+        videoStream.getTracks().forEach(track => track.stop());
+        setPermissionStatus(prev => ({ ...prev, camera: 'granted' }));
+      } catch {
+        setPermissionStatus(prev => ({ ...prev, camera: 'denied' }));
+      }
+
+      try {
+        const audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioStream.getTracks().forEach(track => track.stop());
+        setPermissionStatus(prev => ({ ...prev, microphone: 'granted' }));
+      } catch {
+        setPermissionStatus(prev => ({ ...prev, microphone: 'denied' }));
+      }
+
+      setComingSoonMessage("Some permissions denied. Emergency mode will still work with available features.");
+      setShowComingSoon(true);
+      setTimeout(() => setShowComingSoon(false), 4000);
+    }
+  };
+
+  // Check permissions on component mount
+  useEffect(() => {
+    checkPermissions();
+  }, []);
+
   // Passive trigger countdown effect
   useEffect(() => {
     if (passiveTriggerActive && passiveTriggerCountdown > 0) {
