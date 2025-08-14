@@ -66,6 +66,10 @@ export default function Index() {
   const [recordedBlobs, setRecordedBlobs] = useState<Blob[]>([]);
   const [recordingStartTime, setRecordingStartTime] = useState<Date | null>(null);
   const [secretCodeInput, setSecretCodeInput] = useState("");
+  const [permissionStatus, setPermissionStatus] = useState<{
+    camera: 'unknown' | 'granted' | 'denied' | 'checking';
+    microphone: 'unknown' | 'granted' | 'denied' | 'checking';
+  }>({ camera: 'unknown', microphone: 'unknown' });
 
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
