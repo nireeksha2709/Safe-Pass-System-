@@ -290,30 +290,87 @@ export default function Index() {
 
   const startEmergencyRecording = async () => {
     try {
-      setRecordingStatus("Requesting camera and microphone access...");
+      setRecordingStatus("Initializing emergency recording...");
       setIsRecording(true);
       setRecordingStartTime(new Date());
 
-      // Request camera and microphone access
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: "environment", // Try back camera first
-          width: { ideal: 1280 },
-          height: { ideal: 720 }
-        },
-        audio: {
-          echoCancellation: true,
-          noiseSuppression: true,
-          sampleRate: 44100
+      // Check if media devices are available
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error("Media devices not supported");
+      }
+
+      // Try different permission combinations with fallbacks
+      let stream: MediaStream | null = null;
+
+      try {
+        // First attempt: Video and audio
+        setRecordingStatus("Requesting camera and microphone access...");
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: "environment",
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+          },
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            sampleRate: 44100
+          }
+        });
+        setRecordingStatus("Recording video and audio...");
+      } catch (videoAudioError) {
+        try {
+          // Second attempt: Audio only
+          setRecordingStatus("Camera denied - attempting audio recording...");
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: true,
+              noiseSuppression: true,
+              sampleRate: 44100
+            }
+          });
+          setRecordingStatus("Recording audio only...");
+        } catch (audioError) {
+          try {
+            // Third attempt: Video only
+            setRecordingStatus("Audio denied - attempting video recording...");
+            stream = await navigator.mediaDevices.getUserMedia({
+              video: {
+                facingMode: "environment",
+                width: { ideal: 1280 },
+                height: { ideal: 720 }
+              }
+            });
+            setRecordingStatus("Recording video only...");
+          } catch (videoError) {
+            // All recording attempts failed
+            throw new Error("All recording permissions denied");
+          }
         }
-      });
+      }
+
+      if (!stream) {
+        throw new Error("No media stream available");
+      }
 
       setMediaStream(stream);
-      setRecordingStatus("Recording video and audio...");
 
-      // Set up MediaRecorder
-      const recorder = new MediaRecorder(stream, {
-        mimeType: 'video/webm;codecs=vp9,opus'
+      // Set up MediaRecorder with fallback MIME types
+      let recorder: MediaRecorder;
+      const supportedTypes = [
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm',
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'video/mp4',
+        'audio/mp4'
+      ];
+
+      const mimeType = supportedTypes.find(type => MediaRecorder.isTypeSupported(type)) || '';
+
+      recorder = new MediaRecorder(stream, {
+        mimeType: mimeType
       });
 
       const blobs: Blob[] = [];
@@ -344,7 +401,19 @@ export default function Index() {
 
     } catch (error) {
       console.error('Failed to start recording:', error);
-      setRecordingStatus("Recording failed - sending location alert");
+      setIsRecording(false);
+
+      // Provide specific error messages
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      if (errorMessage.includes('Permission denied') || errorMessage.includes('denied')) {
+        setRecordingStatus("Permissions denied - sending location alert only");
+      } else if (errorMessage.includes('not supported')) {
+        setRecordingStatus("Recording not supported - sending location alert");
+      } else {
+        setRecordingStatus("Recording failed - sending location alert");
+      }
+
+      // Always fall back to location alert
       sendLocationAlert();
     }
   };
